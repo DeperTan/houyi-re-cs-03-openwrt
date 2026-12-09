@@ -4,7 +4,7 @@
 
 京东云后羿 AX3000（**RE-CS-03**）的 OpenWrt NSS 固件与构建脚本，适用于原厂 eMMC 分区布局。固件包含 LuCI 和板级适配，可配置有线或无线 WAN、独立 LAN 和 eMMC 存储。
 
-支持 **免拆刷机**。已有兼容 U-Boot 的设备可以用网线连接电脑，从 U-Boot 网页恢复模式刷入固件。
+支持 **免拆刷机**。原厂系统可以从管理后台免拆开启 Telnet root 终端写入 U-Boot；已有兼容 U-Boot 的设备用网线连接电脑，从 U-Boot 网页恢复模式刷入固件。
 
 ## 1. 下载固件
 
@@ -13,7 +13,7 @@
 ## 2. 免拆刷机
 
 1. 确认机身铭牌和分区布局，按[备份指南](docs/recovery.md#刷机前备份)保存本机引导、ART 和数据。
-2. 已有兼容 U-Boot 的设备按[网页刷机步骤](docs/install.md#3-通过-u-boot-网页刷机)安装。原厂系统若已有受支持的 root 维护入口，可先按[引导分区写入步骤](docs/install.md#6-通过维护终端写入-u-boot)安装 U-Boot。
+2. 原厂系统按[免拆机开启 Telnet 终端](docs/install.md#6-从原厂后台开启免拆机-telnet-终端)取得 root 后，按[写入 U-Boot](docs/install.md#7-通过维护终端写入-u-boot)操作；已有兼容 U-Boot 的设备直接按[网页刷机步骤](docs/install.md#3-通过-u-boot-网页刷机)安装。
 3. 重启后把网线接回 LAN，恢复电脑 DHCP，打开 LuCI 核对版本。
 
 ## 3. 配置与验收

@@ -21,6 +21,20 @@
 )
 ```
 
+只有 Telnet 维护终端（原厂系统没有 SSH）时，用 `nc` 把备份传回电脑。电脑（Linux/WSL，IP 以 `192.168.68.198` 为例）先监听：
+
+```sh
+nc -l -p 9000 > emmc-head.img.gz
+```
+
+路由器 Telnet 里执行（替换为实际电脑地址）：
+
+```sh
+dd if=/dev/mmcblk0 bs=512 count=566818 | gzip -c | nc 192.168.68.198 9000
+```
+
+传完后核对：`gunzip -t emmc-head.img.gz` 通过，且 `gunzip -c emmc-head.img.gz | wc -c` 输出 `290210816`，再记录解压镜像的 SHA-256。
+
 如果已经在使用 OpenWrt，升级前也请在「系统 → 备份与升级」导出配置，并自行备份数据盘中的重要文件。
 
 ## 变砖 / 进不去后台怎么救
@@ -31,6 +45,24 @@
 4. **U-Boot 也打不开**：检查电源、网线、是否插在 WAN 口、电脑 IP 设置以及 JOY 键是否卡住。如果双槽引导或 GPT 已损坏，需要通过底层工具使用**本机备份**恢复（注意：**ART 无线校准分区每台机器唯一，绝对不能混用别人的备份**）。
 
 > **提示**：U-Boot 页面显示 `UPDATE IN PROGRESS` 只代表镜像已上传，真正刷机成功的标志是重启后接 LAN 口能正常进后台，且版本号与刚刷的镜像一致。
+
+## 原厂系统：清空 rootfs_data 后进不去后台
+
+清空原厂 `rootfs_data`（p22）后（例如按其他教程清理过 overlay 再重启），原厂系统会回到首次初始化状态：管理页要求重新初始化，旧密码登录返回 `result:[6]`，Telnet 密码同样被拒。此时用**初始安装密码 `admin`** 走 setup 登录，重新设置密码即可：
+
+```sh
+# 1) setup 会话登录（密码固定为 admin，timeout 必须为 0）
+curl -s http://192.168.68.1/jdcapi \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"call","params":["00000000000000000000000000000000","session","login",{"username":"root","password":"admin","timeout":0}]}'
+
+# 2) 用返回的 <setup-session> 重设管理密码
+curl -s http://192.168.68.1/jdcapi \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"call","params":["<setup-session>","jdcapi.static","set_initialization_complete",{"sys_passwd":"<新密码>"}]}'
+```
+
+第 2 步返回 `[0,{"status":0}]` 后，新密码同时用于管理后台和 Telnet 登录。
 
 ## 系统升级
 

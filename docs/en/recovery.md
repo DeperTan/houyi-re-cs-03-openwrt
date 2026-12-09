@@ -21,6 +21,20 @@
 )
 ```
 
+With a Telnet-only maintenance shell (stock has no SSH), use `nc` to pull the backup to the PC. Start a listener on the PC (Linux/WSL, `192.168.68.198` is the example PC address):
+
+```sh
+nc -l -p 9000 > emmc-head.img.gz
+```
+
+Then run this in the router's Telnet session (replace with the actual PC address):
+
+```sh
+dd if=/dev/mmcblk0 bs=512 count=566818 | gzip -c | nc 192.168.68.198 9000
+```
+
+Verify afterwards: `gunzip -t emmc-head.img.gz` passes, `gunzip -c emmc-head.img.gz | wc -c` prints `290210816`, and record the SHA-256 of the decompressed image.
+
 If you are already on OpenWrt, also export your config via **System → Backup / Flash Firmware** and back up any personal data on eMMC.
 
 ## Recovering from a Bad Flash
@@ -31,6 +45,24 @@ If you are already on OpenWrt, also export your config via **System → Backup /
 4. **U-Boot unreachable**: Check power, Ethernet cable, WAN port, PC IP, and the JOY button. If both boot slots or GPT are corrupted, low-level recovery with **your own device's backup** is required (**never** flash another unit's `ART` partition).
 
 > **Note:** `UPDATE IN PROGRESS` only means the upload succeeded. Flashing is only confirmed once the router boots, LAN management works, and the reported version matches.
+
+## Stock firmware: locked out after wiping rootfs_data
+
+After the stock `rootfs_data` (p22) is wiped (e.g. an overlay wipe following another tutorial, then a reboot), the stock system returns to its first-initialization state: the web UI demands setup again, login with the old password returns `result:[6]`, and the Telnet password is rejected as well. Sign in with the **factory setup password `admin`** and set a new password:
+
+```sh
+# 1) Setup-session login (password is always "admin", timeout must be 0)
+curl -s http://192.168.68.1/jdcapi \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"call","params":["00000000000000000000000000000000","session","login",{"username":"root","password":"admin","timeout":0}]}'
+
+# 2) Set the admin password again with the returned <setup-session>
+curl -s http://192.168.68.1/jdcapi \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"call","params":["<setup-session>","jdcapi.static","set_initialization_complete",{"sys_passwd":"<new-password>"}]}'
+```
+
+Once step 2 returns `[0,{"status":0}]`, the new password works for both the web UI and Telnet.
 
 ## Upgrades
 

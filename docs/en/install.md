@@ -15,12 +15,20 @@
 3. Unplug power, hold the **JOY** button, and plug power back in. Release the button once the boot LED stops blinking.
 4. Open `http://192.168.1.1/` in your browser. Confirm you see the `Firmware update` page with footer `uboot2.0 version:25.02.06`.
 
-> If the router runs stock firmware and you have a supported root maintenance shell, follow [Section 6](#6-flash-u-boot-from-a-maintenance-shell). If you only have the stock web interface, obtain an authorized maintenance entry point from your device maintainer first.
+> If the router still runs stock firmware, follow [Section 6](#6-get-a-root-telnet-shell-from-stock-firmware) to open a root Telnet shell from the stock web interface, then flash U-Boot per [Section 7](#7-flash-u-boot-from-a-maintenance-shell).
 
 ## 3. Flash via U-Boot Web UI
 
 1. Select your verified **`factory.bin`** file in the `Firmware update` form and submit once.
 2. Once `UPDATE IN PROGRESS` appears, **do not power off or refresh the page**. Wait for the router to finish flashing and reboot automatically.
+
+The equivalent command-line upload (use `curl`, see the note below):
+
+```sh
+curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http://192.168.1.1/
+```
+
+> **Note:** The multipart body produced by PowerShell 7's `Invoke-WebRequest -Form` is rejected (connection reset) by the lwIP upload service inside U-Boot. On Windows, use the built-in `curl.exe` instead.
 
 ## 4. First Boot
 
@@ -33,8 +41,51 @@
 * **Can't reach U-Boot**: Check that the cable is in the **WAN** port, your PC IP is `192.168.1.2/24` with no gateway, and the JOY button isn't stuck. Stop if the page or version doesn't match.
 * **No DHCP on LAN after flashing**: Set your PC to static `192.168.1.2/24` (no gateway) and test each LAN port. An existing `/overlay` partition might have kept your old LAN subnet.
 * **Still unreachable**: Follow the [Recovery Guide](recovery.md) to flash a known-good image via U-Boot.
+* **Upload connection reset instantly**: This is PowerShell 7's `Invoke-WebRequest -Form` multipart being rejected by the lwIP service inside U-Boot. Use `curl` instead (see Section 3).
+* **JOY does nothing**: Enter recovery with the physical **JOY button**, not the reset pinhole; the pinhole is only a last-resort fallback. Also note the U-Boot recovery page only listens on the **WAN** port — after flashing, move the cable back to a LAN port.
+* **Solid blue LED after flashing but LAN/Wi-Fi silent**: The system booted but networking is not up. Confirm the cable is in a LAN port and the PC is back on DHCP. If you flashed another community build, the cause may also be a switch CPU-port mapping that does not match this board (this project's image is adjusted and validated on real hardware). If it stays silent, follow the [recovery guide](recovery.md).
 
-## 6. Flash U-Boot from a maintenance shell
+## 6. Get a root Telnet shell from stock firmware
+
+This section explains how to obtain a root Telnet shell on the device using only the stock admin web interface — **no disassembly, no TTL serial console** — so you can complete the [backup](recovery.md#pre-install-backup) and [Section 7](#7-flash-u-boot-from-a-maintenance-shell). **Operate on your own device only.**
+
+The stock management API's `set_port_forward` endpoint parses the `src-dport` port number and passes the remainder of the field to a shell, so setting it to `1234;` followed by a backtick-quoted command executes that command. Versions verified injectable: `4.3.1.r4318`, `4.5.3.r4532`, `4.5.3.r4546` (on the test unit both slot A `4.5.3.r4532` and slot B `4.5.2.r4522` worked). Newer builds may be patched — whether the injection succeeds is itself the version check.
+
+### Step 1: Sign in to the management API
+
+Connect your PC to a **LAN** port and get an address from the router's DHCP. The management address is `http://192.168.68.1`. Replace `<admin-password>` with your own. Wrap the JSON in **single quotes** so the shell does not interpret the backticks:
+
+```sh
+curl -s http://192.168.68.1/jdcapi \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"call","params":["00000000000000000000000000000000","session","login",{"username":"root","password":"<admin-password>","timeout":600}]}'
+```
+
+`result[1].ubus_rpc_session` in the response is the session ID, referenced below as `<session>`.
+
+### Step 2: Inject commands to enable Telnet
+
+Run the two injections in order (replace `<session>`). The first, `factory_hm info telnet 1`, flips the system Telnet switch — this setting **persists across reboots**. The second, `telnetd`, starts the daemon immediately. Both respond with `"result":[0,{"status":1}]`:
+
+```sh
+curl -s http://192.168.68.1/jdcapi \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"call","params":["<session>","jdcapi.static","set_port_forward",{"on-off":1,"name":"t1","proto":"TCP","src-dport":"1234;`factory_hm info telnet 1`","ipaddr":"192.168.1.100","dest-port":"80","edit":1}]}'
+
+curl -s http://192.168.68.1/jdcapi \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":3,"method":"call","params":["<session>","jdcapi.static","set_port_forward",{"on-off":1,"name":"t2","proto":"TCP","src-dport":"1234;`telnetd`","ipaddr":"192.168.1.100","dest-port":"80","edit":1}]}'
+```
+
+### Step 3: Log in over Telnet
+
+Once port 23 is open, log in as `root` with the stock admin password. Windows ships no Telnet client; use PuTTY (connection type Telnet) or `telnet` inside WSL. In the shell, complete the [backup](recovery.md#pre-install-backup) first, then follow [Section 7](#7-flash-u-boot-from-a-maintenance-shell).
+
+> **Notes:**
+> - The injected port-forward entries stay in the stock config and are wiped together with the stock system once OpenWrt is installed; no manual cleanup is needed.
+> - If the injection fails (a non-`[0,...]` response, or port 23 never opens), the current firmware is patched. Do not keep retrying; use a TTL serial console instead.
+
+## 7. Flash U-Boot from a maintenance shell
 
 The original installation used the stock management API to sign in. A root Telnet shell on the device fetched the image from the PC and wrote it locally to `0:APPSBL` (p11) and `0:APPSBL_1` (p12). Both read-back MD5 hashes matched the staged image. The management API then requested a reboot. OpenWrt was installed later through the U-Boot recovery page.
 
@@ -54,7 +105,7 @@ Prepare the pinned [`uboot.mbn`](https://raw.githubusercontent.com/pmyy-wt/jdc_r
 )
 ```
 
-If the maintenance shell supports SCP, replace `ROUTER` and run `scp ./uboot-640k.bin root@ROUTER:/tmp/uboot-640k.bin` from your PC.
+If the maintenance shell supports SCP, replace `ROUTER` and run `scp ./uboot-640k.bin root@ROUTER:/tmp/uboot-640k.bin` from your PC. With Telnet only, serve the file over HTTP temporarily (e.g. `python3 -m http.server 8000` on the PC) and fetch it on the router with `wget -O /tmp/uboot-640k.bin http://<PC-IP>:8000/uboot-640k.bin` (stock busybox includes `wget`), then verify with `sha256sum` on the router.
 
 ### Step 2: Verify the partition table
 

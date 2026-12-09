@@ -4,7 +4,7 @@
 
 OpenWrt NSS firmware and build scripts for the JDCloud Houyi AX3000 (**RE-CS-03**) with its stock eMMC partition layout. The image includes LuCI and board support for wired or wireless WAN, a separate LAN, and eMMC storage.
 
-**No disassembly required.** Devices with compatible U-Boot can be flashed over Ethernet through the U-Boot web recovery page.
+**No disassembly required.** On stock firmware you can open a root Telnet shell from the admin web interface and write U-Boot directly; devices with compatible U-Boot can be flashed over Ethernet through the U-Boot web recovery page.
 
 ## 1. Download
 
@@ -13,7 +13,7 @@ Use `re-cs-03-nss-factory.bin` for installation. The build is **`r0-06b821c3`** 
 ## 2. Install without disassembly
 
 1. Confirm the model and partition layout. Back up the boot partitions, ART, and data using the [backup guide](docs/en/recovery.md#pre-install-backup).
-2. If you have compatible U-Boot, follow the [web installation steps](docs/en/install.md#3-flash-via-u-boot-web-ui). On stock firmware with a supported root maintenance shell, [install U-Boot first](docs/en/install.md#6-flash-u-boot-from-a-maintenance-shell).
+2. On stock firmware, open a [root Telnet shell without disassembly](docs/en/install.md#6-get-a-root-telnet-shell-from-stock-firmware), then [write U-Boot](docs/en/install.md#7-flash-u-boot-from-a-maintenance-shell). Devices with compatible U-Boot can go straight to the [web installation steps](docs/en/install.md#3-flash-via-u-boot-web-ui).
 3. After rebooting, reconnect to LAN, restore DHCP on the PC, and check the running version in LuCI.
 
 ## 3. Configure and verify

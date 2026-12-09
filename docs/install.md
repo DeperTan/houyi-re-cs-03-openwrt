@@ -15,12 +15,20 @@
 3. 拔掉路由器电源，按住机身上的 **JOY** 按键不放，插上电源；等开机指示灯闪烁结束后松手。
 4. 浏览器访问 `http://192.168.1.1/`，确认页面显示 `Firmware update`，且页脚为 `uboot2.0 version:25.02.06`。
 
-> 仍在原厂系统且已有受支持的 root 维护终端时，先按[第 6 节写入 U-Boot](#6-通过维护终端写入-u-boot)。只有原厂管理后台时，先由设备维护方提供授权维护入口。
+> 仍在原厂系统时，先按[第 6 节](#6-从原厂后台开启免拆机-telnet-终端)用管理后台开启 Telnet root 终端，再按[第 7 节](#7-通过维护终端写入-u-boot)写入 U-Boot。
 
 ## 3. 通过 U-Boot 网页刷机
 
 1. 在 `Firmware update` 页面选择已校验好的 **`factory.bin`**，点击提交（只点一次）。
 2. 页面显示 `UPDATE IN PROGRESS` 后**保持供电，不要断电也不要刷新页面**，等待刷写完成并自动重启。
+
+命令行上传的等价写法（推荐 `curl`，注意见下）：
+
+```sh
+curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http://192.168.1.1/
+```
+
+> **注意**：PowerShell 7 的 `Invoke-WebRequest -Form` 生成的 multipart 会被 U-Boot 内置的 lwIP 上传服务立即重置连接。在 Windows 上请使用系统自带的 `curl.exe`。
 
 ## 4. 首次启动与检查
 
@@ -33,8 +41,51 @@
 * **打不开 U-Boot 页面**：检查网线是否插在 **WAN 口**、电脑 IP 是否设为 `192.168.1.2/24` 且网关留空、JOY 键有没有卡住。如果页面或版本号对不上，立即停止操作。
 * **刷完重启后拿不到 DHCP**：把电脑静态 IP 设为 `192.168.1.2/24`（网关留空），逐个 LAN 口测试连通性。如果之前留有旧的 `/overlay` 配置，后台地址可能还是你以前改过的网段。
 * **彻底连不上后台**。按[恢复指南](recovery.md)从 U-Boot 重装或恢复。
+* **上传时连接被立即重置**：这是 PowerShell 7 `Invoke-WebRequest -Form` 的 multipart 与 U-Boot 内置 lwIP 服务不兼容，改用 `curl`（见第 3 节）。
+* **按 JOY 没反应**：进恢复页按的是机身 **JOY 实体按键**，不是复位小孔；复位小孔仅在 JOY 方案失效时作为兜底。另外 U-Boot 恢复页只监听 **WAN 口**，刷完进入系统必须把网线换回 LAN 口。
+* **刷完蓝灯常亮但 LAN/Wi-Fi 全部静默**：说明系统已启动但网络未就绪。先确认网线插在 LAN 口、电脑恢复 DHCP；若刷的是其他社区构建，也可能是交换机 CPU 端口映射与实机不符（本项目固件已按实机调整并验收）。仍无响应时按[恢复指南](recovery.md)重刷。
 
-## 6. 通过维护终端写入 U-Boot
+## 6. 从原厂后台开启免拆机 Telnet 终端
+
+本节说明如何只凭原厂管理后台的账号密码，在**不拆机、不接 TTL** 的前提下拿到设备上的 root Telnet 终端，以便执行[备份](recovery.md#刷机前备份)和[第 7 节](#7-通过维护终端写入-u-boot)。**仅限在本人拥有的设备上操作。**
+
+原厂管理 API 的 `set_port_forward` 接口在解析 `src-dport` 端口号后，会把字段的剩余内容交给 shell 处理，因此把该字段写成 `1234;` 加反引号包裹的命令即可执行任意命令。实测可注入的版本：`4.3.1.r4318`、`4.5.3.r4532`、`4.5.3.r4546`（实机 A 槽 `4.5.3.r4532`、B 槽 `4.5.2.r4522` 均验证通过）。更新版本可能已封堵——能否注入成功本身就是版本判定。
+
+### 第一步：登录管理 API
+
+电脑网线接路由器 **LAN 口**，从路由器 DHCP 获取地址，管理地址为 `http://192.168.68.1`。把 `<管理密码>` 替换为后台密码。JSON 必须用**单引号**包裹，防止 shell 把反引号当命令执行：
+
+```sh
+curl -s http://192.168.68.1/jdcapi \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"call","params":["00000000000000000000000000000000","session","login",{"username":"root","password":"<管理密码>","timeout":600}]}'
+```
+
+响应中 `result[1].ubus_rpc_session` 即会话 ID，下文记为 `<session>`。
+
+### 第二步：注入命令开启 Telnet
+
+依次执行两条注入（`<session>` 换成上一步的会话 ID）。第一条 `factory_hm info telnet 1` 打开系统 Telnet 开关，该设置**持久化**（重启后仍生效）；第二条 `telnetd` 立即启动服务。两条的响应均为 `"result":[0,{"status":1}]`：
+
+```sh
+curl -s http://192.168.68.1/jdcapi \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"call","params":["<session>","jdcapi.static","set_port_forward",{"on-off":1,"name":"t1","proto":"TCP","src-dport":"1234;`factory_hm info telnet 1`","ipaddr":"192.168.1.100","dest-port":"80","edit":1}]}'
+
+curl -s http://192.168.68.1/jdcapi \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":3,"method":"call","params":["<session>","jdcapi.static","set_port_forward",{"on-off":1,"name":"t2","proto":"TCP","src-dport":"1234;`telnetd`","ipaddr":"192.168.1.100","dest-port":"80","edit":1}]}'
+```
+
+### 第三步：登录 Telnet
+
+23 端口开放后即可登录：账号 `root`，密码就是后台管理密码。Windows 没有自带 Telnet 客户端，可用 PuTTY（连接类型选 Telnet）或 WSL 内的 `telnet`。登录后先按[备份指南](recovery.md#刷机前备份)完成备份，再执行[第 7 节](#7-通过维护终端写入-u-boot)。
+
+> **说明**：
+> - 注入产生的端口转发规则会留在原厂配置里，装好 OpenWrt 后随原厂系统一起被覆盖，无需手动清理。
+> - 若注入失败（响应非 `[0,...]` 或 23 端口始终不开），说明当前固件已封堵该入口，请勿反复尝试，改走 TTL/串口方案。
+
+## 7. 通过维护终端写入 U-Boot
 
 原始操作通过原厂管理 API 登录。设备上的 Telnet root 终端从电脑取回镜像，随后在设备内依次写入 `0:APPSBL`（p11）和 `0:APPSBL_1`（p12），两个槽的读回 MD5 都与上传文件一致。完成写入和校验后，通过原厂管理 API 请求重启。启动进入 U-Boot 后，再使用恢复页安装 OpenWrt。
 
@@ -54,7 +105,7 @@
 )
 ```
 
-如果维护入口支持 SCP，替换 `ROUTER` 后在电脑运行 `scp ./uboot-640k.bin root@ROUTER:/tmp/uboot-640k.bin`。
+如果维护入口支持 SCP，替换 `ROUTER` 后在电脑运行 `scp ./uboot-640k.bin root@ROUTER:/tmp/uboot-640k.bin`。只有 Telnet 时，可在电脑上临时起一个 HTTP 服务（如 `python3 -m http.server 8000`），在路由器上执行 `wget -O /tmp/uboot-640k.bin http://<电脑IP>:8000/uboot-640k.bin`（原厂 busybox 自带 `wget`），传完在路由器上用 `sha256sum` 核对。
 
 ### 第二步：核对路由器分区表
 
