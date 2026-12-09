@@ -12,9 +12,24 @@
 
 ## 2. 免拆刷机
 
-1. 确认机身铭牌和分区布局，按[备份指南](docs/recovery.md#刷机前备份)保存本机引导、ART 和数据。
-2. 原厂系统按[免拆机开启 Telnet 终端](docs/install.md#2-从原厂后台开启免拆机-telnet-终端)取得 root，按[备份指南](docs/recovery.md#刷机前备份)完成备份后，再[写入 U-Boot](docs/install.md#4-通过维护终端写入-u-boot)；已有兼容 U-Boot 的设备直接按[网页刷机步骤](docs/install.md#6-通过-u-boot-网页刷机)安装。
-3. 重启后把网线接回 LAN，恢复电脑 DHCP，打开 LuCI 核对版本。
+全程**不需要拆机，也不需要 TTL 串口**。整条路线五步，每步的完整命令、校验值和注意事项在对应文档里：
+
+**第 1 步 · 从原厂后台拿到 root Telnet 终端**
+原厂管理 API 的 `set_port_forward` 接口在解析 `src-dport` 端口号后会把剩余内容交给 shell 处理，把字段写成 `1234;` 加反引号命令即可执行任意命令：先 `session/login` 拿会话，再注入 `factory_hm info telnet 1`（打开并持久化 Telnet 开关）和 `telnetd`（立即启动），然后以账号 `root`、后台密码登录 23 端口。实测可注入的版本：`4.3.1.r4318`、`4.5.3.r4532`、`4.5.3.r4546`，更新的版本可能已封堵。Windows 可用仓库自带的 [scripts/houyi-telnet.ps1](scripts/houyi-telnet.ps1)。→ [安装指南 §2](docs/install.md#2-从原厂后台开启免拆机-telnet-终端)
+
+**第 2 步 · 备份 eMMC 前部约 277 MiB（救砖底线）**
+前 `566,818` 个 512 字节扇区覆盖主 GPT、`APPSBL` 双槽、ART 无线校准、原厂内核与双 rootfs 及 p22，用 `dd | gzip | nc` 传回电脑并核对字节数与 SHA-256。**ART 每台机唯一，绝不能混用别人的备份。** Windows 接收端：[scripts/houyi-backup-receiver.ps1](scripts/houyi-backup-receiver.ps1)。→ [备份指南](docs/recovery.md#刷机前备份)
+
+**第 3 步 · 写入第三方 U-Boot（双槽，逐槽回读校验）**
+pmyy 的 `uboot.mbn`（543,506 字节）校验后补零到 640 KiB，写 `p11` / `p12` 两个 `APPSBL` 槽，每写一槽 `sync` 后读回比对 SHA-256，两个槽都通过再重启。GPT、BOOTCONFIG、ART 分区不要动。Telnet 传输可用 [scripts/houyi-file-server.ps1](scripts/houyi-file-server.ps1)。→ [安装指南 §4](docs/install.md#4-通过维护终端写入-u-boot)
+
+**第 4 步 · 从 U-Boot 网页刷入 factory 固件**
+电脑接 **WAN 口**（恢复页只监听 WAN），静态 `192.168.1.2/24`、网关留空；按住机身 **JOY 实体按键**上电（复位小孔不是这颗键），浏览器打开 `http://192.168.1.1/`，页脚应为 `uboot2.0 version:25.02.06`。上传用 `curl -F`——**PowerShell 7 的 `Invoke-WebRequest -Form` 会被内置 lwIP 服务立即重置**。看到 `UPDATE IN PROGRESS` 后保持供电，等自动重启后把网线换回 LAN 口进 LuCI。→ [安装指南 §5–7](docs/install.md#5-进入-u-boot-web-恢复页)
+
+**第 5 步 · 开启 NSS 并验收**
+NSS 固件首次启动默认关闭加速：确认 LAN 和外网正常后开启 NSS 与无线卸载、关闭 flow offloading，用 `iperf3` 配合 `ecm_dump.sh` 确认流量真的走了 NSS。实机 5 GHz 无线上联实测下行 806.1 / 上行 586.1 Mbps。→ [首次配置](docs/configure.md) · [验收指南](docs/validation.md)
+
+> 已有兼容 U-Boot 的设备跳过第 1–3 步，直接从第 4 步开始。中途任何校验对不上就停下，按[恢复指南](docs/recovery.md)处理。
 
 ## 3. 配置与验收
 

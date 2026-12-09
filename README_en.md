@@ -12,9 +12,24 @@ Use `re-cs-03-nss-factory.bin` for installation. The build is **`r0-06b821c3`** 
 
 ## 2. Install without disassembly
 
-1. Confirm the model and partition layout. Back up the boot partitions, ART, and data using the [backup guide](docs/en/recovery.md#pre-install-backup).
-2. On stock firmware, open a [root Telnet shell without disassembly](docs/en/install.md#2-get-a-root-telnet-shell-from-stock-firmware), [back up](docs/en/recovery.md#pre-install-backup), then [write U-Boot](docs/en/install.md#4-flash-u-boot-from-a-maintenance-shell). Devices with compatible U-Boot can go straight to the [web installation steps](docs/en/install.md#6-flash-via-u-boot-web-ui).
-3. After rebooting, reconnect to LAN, restore DHCP on the PC, and check the running version in LuCI.
+The whole route needs **no disassembly and no TTL serial console**. It is five steps; full commands, checksums, and pitfalls live in the linked docs:
+
+**Step 1 · Get a root Telnet shell from the stock web interface**
+The stock management API's `set_port_forward` endpoint parses the `src-dport` port number and passes the remainder to a shell, so writing `1234;` plus a backtick-quoted command executes it: sign in via `session/login`, then inject `factory_hm info telnet 1` (enables and persists the Telnet switch) and `telnetd` (starts it now), and log in on port 23 as `root` with the admin password. Verified injectable versions: `4.3.1.r4318`, `4.5.3.r4532`, `4.5.3.r4546`; newer builds may be patched. Windows helper: [scripts/houyi-telnet.ps1](scripts/houyi-telnet.ps1). → [Install guide §2](docs/en/install.md#2-get-a-root-telnet-shell-from-stock-firmware)
+
+**Step 2 · Back up the first ~277 MiB of eMMC (your rescue baseline)**
+The first `566,818` 512-byte sectors cover the primary GPT, both `APPSBL` slots, `ART` calibration, the stock kernel and rootfs, and p22. Stream them back with `dd | gzip | nc` and verify byte count and SHA-256. **ART is unique per unit — never use someone else's.** Windows receiver: [scripts/houyi-backup-receiver.ps1](scripts/houyi-backup-receiver.ps1). → [Backup guide](docs/en/recovery.md#pre-install-backup)
+
+**Step 3 · Write the third-party U-Boot (both slots, verify each)**
+Verify pmyy's `uboot.mbn` (543,506 bytes), zero-pad it to 640 KiB, write the `p11` / `p12` `APPSBL` slots, and after each write run `sync` and compare the read-back SHA-256; only reboot once both slots pass. Do not touch GPT, BOOTCONFIG, or ART. Telnet transfer helper: [scripts/houyi-file-server.ps1](scripts/houyi-file-server.ps1). → [Install guide §4](docs/en/install.md#4-flash-u-boot-from-a-maintenance-shell)
+
+**Step 4 · Flash the factory image from the U-Boot web page**
+Connect the PC to the **WAN port** (the recovery page only listens on WAN) with static `192.168.1.2/24` and no gateway; power on while holding the physical **JOY button** (not the reset pinhole), open `http://192.168.1.1/`, and confirm the footer reads `uboot2.0 version:25.02.06`. Upload with `curl -F` — **PowerShell 7's `Invoke-WebRequest -Form` is reset instantly by the built-in lwIP service**. Keep power on after `UPDATE IN PROGRESS`, wait for the automatic reboot, then move the cable to a LAN port and enter LuCI. → [Install guide §5–7](docs/en/install.md#5-enter-u-boot-web-recovery)
+
+**Step 5 · Enable NSS and validate**
+NSS starts disabled by default on a fresh install: once LAN and internet work, enable NSS and Wi-Fi offload, disable flow offloading, then confirm traffic actually enters NSS with `iperf3` plus `ecm_dump.sh`. Measured on the test unit over a 5 GHz wireless uplink: 806.1 Mbps down / 586.1 Mbps up. → [First-Time Setup](docs/en/configure.md) · [Validation](docs/en/validation.md)
+
+> Devices that already run a compatible U-Boot can skip steps 1–3 and start at step 4. If any checksum check fails, stop and follow the [recovery guide](docs/en/recovery.md).
 
 ## 3. Configure and verify
 
