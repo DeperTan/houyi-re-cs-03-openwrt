@@ -8,7 +8,7 @@
 
 ## 1. 下载固件
 
-安装请选择 `re-cs-03-nss-factory.bin`。版本为 **`r0-06b821c3`**，内核为 Linux `6.18.66`。下载时一并获取 `.sha256` 文件，按[镜像说明](firmware/README.md)校验。[项目 Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases)
+安装请选择 `re-cs-03-nss-factory.bin`。版本为 **`r0-06b821c3`**，内核为 Linux `6.18.66`。下载时一并获取 `.sha256` 文件，按[镜像说明](firmware/README.md)校验。镜像**仅适用于原厂 eMMC 分区表**，改过社区「大分区 U-Boot」布局的设备请勿刷。[项目 Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases)
 
 ## 2. 免拆刷机
 

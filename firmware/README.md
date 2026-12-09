@@ -6,6 +6,8 @@
 
 从 [项目 Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases) 下载 `re-cs-03-nss-factory.bin` 和同名 `.sha256`。版本为 `r0-06b821c3`，内核为 Linux `6.18.66`。校验后从兼容 U-Boot 的 `Firmware update` 页面刷入。[实机验收](../docs/validation.md)
 
+本镜像**仅适用于原厂 eMMC 分区表**；按恩山「大分区 U-Boot」教程（tid=8428102）重划过分区的设备（rootfs 为 256 MiB 的 p15 布局）请勿刷入。
+
 | 文件大小（字节） | SHA-256 |
 | ---: | --- |
 | 62,108,460 | `7ed7ab244f778242c0d596c624cbd36cf11bc5d42fe2d5e5e6af5c0b79a35036` |

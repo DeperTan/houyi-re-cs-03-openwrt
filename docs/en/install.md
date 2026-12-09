@@ -6,7 +6,7 @@ Sections follow the actual order of operations on real hardware. Devices that al
 
 ## 1. Prerequisites
 
-1. **Check the model.** Verify the label reads **`RE-CS-03`** and the device uses the stock eMMC partition layout. The original record started from `JDCOS-4.5.3.r4532`. The NSS web installation was retested with compatible U-Boot already installed. Verify other models and layouts separately.
+1. **Check the model.** Verify the label reads **`RE-CS-03`** and the device uses the stock eMMC partition layout. The original record started from `JDCOS-4.5.3.r4532`. The NSS web installation was retested with compatible U-Boot already installed. Verify other models and layouts separately. In particular, devices repartitioned by the Enshan "big-partition U-Boot" tutorial (tid=8428102) — where rootfs becomes a 256 MiB `p15` — are **incompatible** with this image and will not boot it; this image supports the stock partition table only.
 2. **Download the firmware.** Get `re-cs-03-nss-factory.bin` and verify its SHA-256 using the [image guide](../../firmware/README_en.md). The [older recovery image](../../firmware/README_en.md#2-older-recovery-image) is available if needed.
 3. **Prepare one Ethernet cable and a stable power supply**, and unplug all other cables from the router. The full backup of the stock partitions happens in [Section 3](#3-back-up-the-stock-partitions).
 
@@ -165,6 +165,8 @@ curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http:
 2. Confirm your PC gets a `192.168.1.x` IP, open `http://192.168.1.1/` to access LuCI, verify the firmware version, and set a root password.
 3. Verify LAN access and eMMC detection, then perform one clean reboot. Proceed to [First-Time Setup](configure.md) and [Validation](validation.md).
 
+> The first LuCI login may take 1–2 minutes: the first boot loads NSS firmware and initializes services. Wait a moment and refresh the page.
+
 ## 8. Troubleshooting
 
 * **Can't reach U-Boot**: Check that the cable is in the **WAN** port, your PC IP is `192.168.1.2/24` with no gateway, and the JOY button isn't stuck. Stop if the page or version doesn't match.
@@ -173,3 +175,4 @@ curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http:
 * **Upload connection reset instantly**: This is PowerShell 7's `Invoke-WebRequest -Form` multipart being rejected by the lwIP service inside U-Boot. Use `curl` instead (see Section 6).
 * **JOY does nothing**: Enter recovery with the physical **JOY button**, not the reset pinhole; the pinhole is only a last-resort fallback. Also note the U-Boot recovery page only listens on the **WAN** port — after flashing, move the cable back to a LAN port.
 * **Solid blue LED after flashing but LAN/Wi-Fi silent**: The system booted but networking is not up. Confirm the cable is in a LAN port and the PC is back on DHCP. If you flashed another community build, the cause may also be a switch CPU-port mapping that does not match this board (this project's image is adjusted and validated on real hardware). If it stays silent, follow the [recovery guide](recovery.md).
+* **Switching to this image from another OpenWrt build**: configuration left in `rootfs_data` by the old build is kept and may conflict with the 6.18 NSS stack. If you can reach the system, run `firstboot -y && reboot` in SSH to restore defaults; if not, reflash per the [recovery guide](recovery.md). Also note the 6.12 old stack (qca-nss-dp / qca-ssdk / EDMA) and the 6.18 new stack (qca-nss-drv / ECM) are mutually incompatible — do not import old `.ko` files or backup configs.

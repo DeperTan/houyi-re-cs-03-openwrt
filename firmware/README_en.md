@@ -6,6 +6,8 @@
 
 Download `re-cs-03-nss-factory.bin` and its `.sha256` file from [Project Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases). The build is `r0-06b821c3` with Linux `6.18.66`. Verify the download and flash through the compatible U-Boot `Firmware update` page. [Hardware validation](../docs/en/validation.md)
 
+This image supports the **stock eMMC partition table only**. Do not flash it on devices repartitioned by the Enshan "big-partition U-Boot" tutorial (tid=8428102), where rootfs becomes a 256 MiB `p15`.
+
 | Size (bytes) | SHA-256 |
 | ---: | --- |
 | 62,108,460 | `7ed7ab244f778242c0d596c624cbd36cf11bc5d42fe2d5e5e6af5c0b79a35036` |
