@@ -29,4 +29,6 @@ Two upstream board-data files are fetched at build time from the pinned commit w
 * Qualcomm NSS firmware is provided under its upstream license. Redistribution requires preserving its copyright notice, conditions, and disclaimer. [Qualcomm NSS firmware license](https://github.com/qosmio/qca-sdk-nss-fw/blob/v2025.05.01/LICENSE.md)
 * `uboot.mbn` is not mirrored in this repository; fetch it from the pinned upstream link.
 
+See the [`r0-06b821c3` release materials](../../firmware/r0-06b821c3/redistribution/README.md) for original notices and build inputs for the prebuilt NSS image.
+
 References: [OpenWrt COPYING](https://github.com/openwrt/openwrt/blob/main/COPYING) · [U-Boot Licensing](https://github.com/u-boot/u-boot/blob/master/Licenses/README)

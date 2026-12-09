@@ -1,0 +1,26 @@
+diff --git a/root/etc/config/kucat b/root/etc/config/kucat
+index b0f929c..1f1452a 100644
+--- a/root/etc/config/kucat
++++ b/root/etc/config/kucat
+@@ -5,7 +5,7 @@ config basic
+ 	option setbar '0'
+ 	option wizard '0'
+ 	option bgqs '1'
+-	option gossr 'passwall'
++	option gossr 'openclash'
+ 	option dayword '0'
+ 	option background '0'
+ 	option bklock '0'
+diff --git a/root/etc/uci-defaults/luci-kucat-config b/root/etc/uci-defaults/luci-kucat-config
+index e4e8033..4361565 100644
+--- a/root/etc/uci-defaults/luci-kucat-config
++++ b/root/etc/uci-defaults/luci-kucat-config
+@@ -10,7 +10,7 @@ config basic
+ 	option setbar '1'
+ 	option wizard '0'
+ 	option bgqs '1'
+-	option gossr 'passwall'
++	option gossr 'openclash'
+ 	option dayword '0'
+ 	option background '0'
+ 	option bklock '1'

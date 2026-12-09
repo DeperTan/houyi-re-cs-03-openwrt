@@ -1,2 +1,7 @@
 * text=auto eol=lf
 *.patch whitespace=-blank-at-eol,-space-before-tab
+firmware/r0-06b821c3/redistribution/notices/** -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+firmware/r0-06b821c3/redistribution/sources/mihomo/ca-certificates.crt -text
+firmware/r0-06b821c3/redistribution/sources/openwrt-build/package-sources.tsv whitespace=-blank-at-eol
+firmware/r0-06b821c3/redistribution/sources/openwrt-build/patches/*.patch whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+firmware/r0-06b821c3/redistribution/sources/openwrt-build/tree/** -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

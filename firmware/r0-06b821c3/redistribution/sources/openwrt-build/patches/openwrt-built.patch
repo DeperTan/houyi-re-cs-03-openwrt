@@ -1,0 +1,150 @@
+diff --git a/package/firmware/ath11k-firmware/Makefile b/package/firmware/ath11k-firmware/Makefile
+index d8bbbc15..88afdb37 100644
+--- a/package/firmware/ath11k-firmware/Makefile
++++ b/package/firmware/ath11k-firmware/Makefile
+@@ -10,7 +10,7 @@ include $(TOPDIR)/rules.mk
+ PKG_NAME:=ath11k-firmware
+ PKG_SOURCE_DATE:=2024-10-14
+ PKG_SOURCE_VERSION:=15f050122da5ef5bef2cc8c7c19dfb7f98060a49
+-PKG_MIRROR_HASH:=e7a89d1570f32552ade539376181494724b5eafb31d00451ff2dcf5a2922a0cb
++PKG_MIRROR_HASH:=16f6090f823cf6cd62e6eb6f82a34cfe6b8e85d6b6e8ebae75bb6e0abdd151a3
+ PKG_RELEASE:=2
+ 
+ PKG_SOURCE_PROTO:=git
+@@ -37,7 +37,7 @@ define Download/$(ATH11K_LEGACY_FW_NAME)
+ 	PROTO:=git
+ 	URL:=https://github.com/quic/upstream-wifi-fw.git
+ 	SOURCE_VERSION:=795809c7041582bd51bdfaa1f548b916ae8d4382
+-	MIRROR_HASH:=b55bf7204543c7ba87876e84788239b0e47ad62434c5b0d1169526cde36a9daa
++	MIRROR_HASH:=8a0306eb9922a56836c446191538d5f77a8fce47d5f449d05e635fd860e8b70d
+ 	SUBDIR:=$(ATH11K_LEGACY_FW_SUBDIR)
+ endef
+ $(eval $(call Download,$(ATH11K_LEGACY_FW_NAME)))
+diff --git a/package/firmware/ipq-wifi/Makefile b/package/firmware/ipq-wifi/Makefile
+index 01d84124..e12aae01 100644
+--- a/package/firmware/ipq-wifi/Makefile
++++ b/package/firmware/ipq-wifi/Makefile
+@@ -21,7 +21,7 @@ endef
+ # so the upstream checkout that every other board relies on still lands.
+ define Build/Prepare
+ 	$(call Build/Prepare/Default,)
+-	$(if $(wildcard ./files/*),$(CP) ./files/* $(PKG_BUILD_DIR)/)
++	$(if $(wildcard ./files/*),$(CP) ./files/board-* $(PKG_BUILD_DIR)/)
+ endef
+ 
+ # Use ath10k-bdencoder from https://github.com/qca/qca-swiss-army-knife.git
+@@ -72,6 +72,7 @@ ALLWIFIBOARDS:= \
+ 	iodata_wn-dax3000gr \
+ 	jdcloud_re-cs-02 \
+ 	jdcloud_re-ss-01 \
++	jdcloud_re-cs-03 \
+ 	link_nn6000 \
+ 	linksys_homewrk \
+ 	linksys_mr2000 \
+@@ -310,6 +311,7 @@ $(eval $(call generate-ipq-wifi-package,ignitenet_ss-w2-ac2600,Ignitenet SS-W2-A
+ $(eval $(call generate-ipq-wifi-package,iodata_wn-dax3000gr,I-O DATA WN-DAX3000GR))
+ $(eval $(call generate-ipq-wifi-package,jdcloud_re-cs-02,JDCloud RE-CS-02))
+ $(eval $(call generate-ipq-wifi-package,jdcloud_re-ss-01,JDCloud RE-SS-01))
++$(eval $(call generate-ipq-wifi-package,jdcloud_re-cs-03,JDCloud RE-CS-03))
+ $(eval $(call generate-ipq-wifi-package,link_nn6000,Link NN6000))
+ $(eval $(call generate-ipq-wifi-package,linksys_homewrk,Linksys HomeWRK))
+ $(eval $(call generate-ipq-wifi-package,linksys_mr2000,Linksys MR2000))
+diff --git a/package/nss/nss-tools/files/nss-dwmac.defaults b/package/nss/nss-tools/files/nss-dwmac.defaults
+index 4a495863..feb77e54 100644
+--- a/package/nss/nss-tools/files/nss-dwmac.defaults
++++ b/package/nss/nss-tools/files/nss-dwmac.defaults
+@@ -281,6 +281,17 @@ nss_dwmac_board_defaults() {
+ 		switch_args=''
+ 		vtu=''
+ 		;;
++	jdcloud,re-cs-03)
++		fw_mask='0x3'
++		trunk='eth1'
++		trunk_if='1'
++		extra_ports='0:wan'
++		wan_on_trunk=0
++		fabric='qca8337'
++		switch_dev='90000.mdio-1:11'
++		switch_args='cpu_port=6 ports=0x4e wake_phys=90000.mdio-1:00,90000.mdio-1:01,90000.mdio-1:02'
++		vtu=''
++		;;
+ 	tplink,ex511-v2)
+ 		# RTL8367D (not a QCA8337) at MDIO addr 29 on mdio1, driven by the
+ 		# rtl8365mb DSA driver. port 6 = CPU on gmac1 (SGMII 1G, eth0),
+diff --git a/target/linux/qualcommax/image/ipq50xx.mk b/target/linux/qualcommax/image/ipq50xx.mk
+index 1f4fb5b8..af1c69d2 100644
+--- a/target/linux/qualcommax/image/ipq50xx.mk
++++ b/target/linux/qualcommax/image/ipq50xx.mk
+@@ -550,6 +550,23 @@ define Device/iodata_wn-dax3000gr
+ endef
+ TARGET_DEVICES += iodata_wn-dax3000gr
+ 
++define Device/jdcloud_re-cs-03
++	$(call Device/FitImage)
++	IMAGES := factory.bin
++	IMAGE_SIZE := 67584k
++	IMAGE/factory.bin := append-kernel | check-size 6144k | pad-to 6144k | \
++		append-rootfs | append-metadata | check-size
++	SOC := ipq5018
++	BLOCKSIZE := 64k
++	KERNEL_SIZE :=6144k
++	DEVICE_VENDOR := JDCloud
++	DEVICE_MODEL := AX3000
++	DEVICE_DTS_CONFIG := config@mp03.5-c2
++	DEVICE_PACKAGES := ath11k-firmware-ipq5018-qcn6122 \
++		ipq-wifi-jdcloud_re-cs-03
++endef
++TARGET_DEVICES += jdcloud_re-cs-03
++
+ define Device/linksys_ipq50xx_mx_base
+ 	$(call Device/FitImageLzma)
+ 	DEVICE_VENDOR := Linksys
+diff --git a/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network b/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
+index 013d0c70..23637554 100644
+--- a/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
++++ b/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
+@@ -44,6 +44,7 @@ ipq50xx_setup_interfaces()
+ 	linksys,mx5500|\
+ 	linksys,spnmx56|\
+ 	mercusys,mr80x-v2|\
++	jdcloud,re-cs-03|\
+ 	xiaomi,ax6000)
+ 		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3" "wan"
+ 		;;
+diff --git a/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata b/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
+index b37babaa..4325f147 100644
+--- a/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
++++ b/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
+@@ -64,6 +64,9 @@ case "$FIRMWARE" in
+ 		ath11k_patch_mac $(macaddr_add $(mtd_get_mac_binary "0:art" 0x6) 2) 0
+ 		ath11k_set_macflag
+ 		;;
++	jdcloud,re-cs-03)
++		caldata_extract_mmc "0:ART" 0x1000 0x20000
++		;;
+ 	h3c,magic-bx54-eu|\
+ 	h3c,magic-nx30|\
+ 	h3c,magic-nx54|\
+@@ -216,6 +219,10 @@ case "$FIRMWARE" in
+ 		ath11k_remove_regdomain
+ 		ath11k_set_macflag
+ 		;;
++	jdcloud,re-cs-03)
++		caldata_extract_mmc "0:ART" 0x26800 0x20000
++		#caldata_extract_mmc "0:ART" 0x4c000 0x20000
++		;;
+ 	linksys,mr2000|\
+ 	linksys,mx2000)
+ 		caldata_extract "0:art" 0x26800 0x20000
+diff --git a/target/linux/qualcommax/ipq50xx/config-default b/target/linux/qualcommax/ipq50xx/config-default
+index f12e3595..28c4a3f7 100644
+--- a/target/linux/qualcommax/ipq50xx/config-default
++++ b/target/linux/qualcommax/ipq50xx/config-default
+@@ -34,7 +34,3 @@ CONFIG_QCOM_TMEL_QMP_MAILBOX=y
+ CONFIG_SPI_QPIC_SNAND=y
+ CONFIG_STMMAC_ETH=y
+ CONFIG_STMMAC_PLATFORM=y
+-CONFIG_MAGIC_SYSRQ_SERIAL=y
+-CONFIG_MAGIC_SYSRQ_DEFAULT_ENABLE=0x1b6
+-CONFIG_DEVMEM=y
+-# CONFIG_STRICT_DEVMEM is not set

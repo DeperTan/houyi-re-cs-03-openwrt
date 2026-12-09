@@ -25,3 +25,9 @@
 ## 5. 自行编译
 
 从[编译指南](docs/build.md)开始。脚本固定上游提交，输出固件、构建配置、软件清单和校验值。[上游来源与许可](docs/sources.md)
+
+## 6. 致谢与支持
+
+感谢 OpenWrt 和 LuCI 的维护者。pmyy-wt 提供了初始的后羿适配和板数据，kuncy7 与 NSS 上游维护者提供了 IPQ50xx 的 NSS/ECM 支持，cbywyz 整理了旧版恢复镜像。本项目在这些工作的基础上调整了 RE-CS-03 的交换机 CPU 端口并完成实机验收。[后羿原始适配](https://github.com/pmyy-wt/jdc_re-cs-03) · [NSS 上游](https://github.com/kuncy7/openwrt-nss-edma) · [恢复镜像原发布](https://github.com/cbywyz/jdcloud-nezha-ax3000-rescue/releases/tag/v1.0-firmware)
+
+如果这个项目帮你刷好了后羿，欢迎在仓库右上角点一个 **⭐ Star**，下次也方便找到安装指南和固件更新。[打开 GitHub 仓库](https://github.com/DeperTan/houyi-re-cs-03-openwrt)

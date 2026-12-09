@@ -29,4 +29,6 @@
 * Qualcomm NSS 固件按该版本的上游许可提供。再分发须保留其版权声明、许可条件和免责条款。[Qualcomm NSS 固件许可](https://github.com/qosmio/qca-sdk-nss-fw/blob/v2025.05.01/LICENSE.md)
 * 本仓库不镜像 `uboot.mbn`，请直接通过上游固定链接获取。
 
+NSS 预编译镜像所用的原始声明和实际构建输入见 [`r0-06b821c3` 发行材料](../firmware/r0-06b821c3/redistribution/README.md)。
+
 参考：[OpenWrt COPYING](https://github.com/openwrt/openwrt/blob/main/COPYING) · [U-Boot Licensing](https://github.com/u-boot/u-boot/blob/master/Licenses/README)

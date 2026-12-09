@@ -1,0 +1,286 @@
+installed_package	installed_version	package_recipe_name	source_makefile	declared_license	declared_license_files
+apk-mbedtls	3.0.5-r4	apk-mbedtls	package/system/apk/Makefile	GPL-2.0-only	LICENSE
+ath11k-firmware-ipq5018-qcn6122	2024.10.14~15f05012-r2	ath11k-firmware-ipq5018-qcn6122	package/firmware/ath11k-firmware/Makefile		LICENSE.qca_firmware
+attr	2.6.0-r1	attr	package/feeds/packages/attr/Makefile	GPL-2.0-or-later	doc/COPYING
+avahi-dbus-daemon	0.9_rc5-r1	avahi-dbus-daemon	package/feeds/packages/avahi/Makefile	LGPL-2.1-or-later	LICENSE
+base-files	1~06b821c3	base-files	package/base-files/Makefile	GPL-2.0	
+bash	5.3-r5	bash	package/feeds/packages/bash/Makefile	GPL-3.0-or-later	COPYING
+block-mount	2026.11.28~b5f65a44-r1	block-mount	package/system/fstools/Makefile	GPL-2.0	
+busybox	1.38.0-r7	busybox	package/utils/busybox/Makefile	GPL-2.0	LICENSE archival/libarchive/bz/LICENSE
+ca-bundle	20260816-r2	ca-bundle	package/system/ca-certificates/Makefile	GPL-2.0-or-later MPL-2.0	debian/copyright
+cgi-io	2026.07.21~31cb3c89-r1	cgi-io	package/feeds/packages/cgi-io/Makefile	GPL-2.0-or-later	
+curl	8.23.0-r2	curl	package/feeds/packages/curl/Makefile	MIT	COPYING
+dbus	1.16.2-r4	dbus	package/feeds/packages/dbus/Makefile	AFL-2.1	COPYING
+dnsmasq-full	2.93-r17	dnsmasq-full	package/network/services/dnsmasq/Makefile	GPL-2.0	COPYING
+dropbear	2026.94-r4	dropbear	package/network/services/dropbear/Makefile	MIT	LICENSE libtomcrypt/LICENSE libtommath/LICENSE
+e2fsprogs	1.47.4-r1	e2fsprogs	package/utils/e2fsprogs/Makefile	GPL-2.0	NOTICE
+etherwake	1.09-r5	etherwake	package/feeds/packages/etherwake/Makefile		
+ethtool	7.2-r1	ethtool	package/network/utils/ethtool/Makefile	GPL-2.0	COPYING
+firewall4	2026.11.08~3722eadc-r1	firewall4	package/network/config/firewall4/Makefile	ISC	
+fstools	2026.11.28~b5f65a44-r1	fstools	package/system/fstools/Makefile	GPL-2.0	
+fwtool	2025.10.03~04cd252e-r1	fwtool	package/system/fwtool/Makefile	GPL-2.0	
+getrandom	2026.11.15~b0635f42-r1	getrandom	package/system/ubox/Makefile	GPL-2.0	
+hostapd-common	2026.08.07~831364bf-r10	hostapd-common	package/network/services/hostapd/Makefile	BSD-3-Clause	
+houyi-openclash-core	1.19.34-r2	houyi-openclash-core	package/houyi-openclash-core/Makefile	GPL-3.0-only	
+ip-full	7.3.0-r1	ip-full	package/network/utils/iproute2/Makefile	GPL-2.0	
+ip6tables-nft	1.8.10-r3	ip6tables-nft	package/network/utils/iptables/Makefile	GPL-2.0	
+iperf3	3.22.1-r3	iperf3	package/feeds/packages/iperf3/Makefile	BSD-3-Clause	LICENSE
+ipq-wifi-jdcloud_re-cs-03	2026.11.16~c832ed2c-r1	ipq-wifi-jdcloud_re-cs-03	package/firmware/ipq-wifi/Makefile		
+ipset	7.24-r1	ipset	package/network/utils/ipset/Makefile	GPL-2.0	
+iptables-mod-conntrack-extra	1.8.10-r3	iptables-mod-conntrack-extra	package/network/utils/iptables/Makefile	GPL-2.0	
+iptables-mod-ipopt	1.8.10-r3	iptables-mod-ipopt	package/network/utils/iptables/Makefile	GPL-2.0	
+iptables-nft	1.8.10-r3	iptables-nft	package/network/utils/iptables/Makefile	GPL-2.0	
+iw	6.17-r1	iw	package/network/utils/iw/Makefile	GPL-2.0	
+jansson4	2.15.1-r1	jansson	package/libs/jansson/Makefile	MIT	LICENSE
+jshn	2026.11.27~18441876-r1	jshn	package/libs/libubox/Makefile	ISC	
+jsonfilter	2026.03.16~b9034210-r1	jsonfilter	package/utils/jsonfilter/Makefile	ISC	
+kernel	6.18.66~f030d5c047b7e0f012efcfc3ea1ff5b4-r1	kernel	target/linux/qualcommax	GPL-2.0-only	COPYING, LICENSES/preferred/GPL-2.0
+kmod-ath	6.18.66.7.2-r20	kmod-ath	package/kernel/mac80211/Makefile	GPL-2.0-only	COPYING
+kmod-ath11k	6.18.66.7.2-r20	kmod-ath11k	package/kernel/mac80211/Makefile	GPL-2.0-only	COPYING
+kmod-ath11k-ahb	6.18.66.7.2-r20	kmod-ath11k-ahb	package/kernel/mac80211/Makefile	GPL-2.0-only	COPYING
+kmod-cfg80211	6.18.66.7.2-r20	kmod-cfg80211	package/kernel/mac80211/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-aead	6.18.66-r1	kmod-crypto-aead	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-ccm	6.18.66-r1	kmod-crypto-ccm	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-cmac	6.18.66-r1	kmod-crypto-cmac	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-crc32c	6.18.66-r1	kmod-crypto-crc32c	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-ctr	6.18.66-r1	kmod-crypto-ctr	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-gcm	6.18.66-r1	kmod-crypto-gcm	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-geniv	6.18.66-r1	kmod-crypto-geniv	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-gf128	6.18.66-r1	kmod-crypto-gf128	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-ghash	6.18.66-r1	kmod-crypto-ghash	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-hash	6.18.66-r1	kmod-crypto-hash	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-hmac	6.18.66-r1	kmod-crypto-hmac	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-manager	6.18.66-r1	kmod-crypto-manager	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-michael-mic	6.18.66-r1	kmod-crypto-michael-mic	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-null	6.18.66-r1	kmod-crypto-null	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-rng	6.18.66-r1	kmod-crypto-rng	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-seqiv	6.18.66-r1	kmod-crypto-seqiv	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-sha3	6.18.66-r1	kmod-crypto-sha3	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-crypto-sha512	6.18.66-r1	kmod-crypto-sha512	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-fs-ext4	6.18.66-r1	kmod-fs-ext4	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-gpio-button-hotplug	6.18.66-r7	kmod-gpio-button-hotplug	package/kernel/gpio-button-hotplug/Makefile	GPL-2.0	
+kmod-hwmon-core	6.18.66-r1	kmod-hwmon-core	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-i2c-core	6.18.66-r1	kmod-i2c-core	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-inet-diag	6.18.66-r1	kmod-inet-diag	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-ip6tables	6.18.66-r1	kmod-ip6tables	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-ipt-conntrack	6.18.66-r1	kmod-ipt-conntrack	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-ipt-conntrack-extra	6.18.66-r1	kmod-ipt-conntrack-extra	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-ipt-core	6.18.66-r1	kmod-ipt-core	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-ipt-ipopt	6.18.66-r1	kmod-ipt-ipopt	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-ipt-ipset	6.18.66-r1	kmod-ipt-ipset	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-leds-gpio	6.18.66-r1	kmod-leds-gpio	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-lib-crc-ccitt	6.18.66-r1	kmod-lib-crc-ccitt	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-lib-crc16	6.18.66-r1	kmod-lib-crc16	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-mac80211	6.18.66.7.2-r20	kmod-mac80211	package/kernel/mac80211/Makefile	GPL-2.0-only	COPYING
+kmod-nf-conncount	6.18.66-r1	kmod-nf-conncount	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-conntrack	6.18.66-r1	kmod-nf-conntrack	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-conntrack-netlink	6.18.66-r1	kmod-nf-conntrack-netlink	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-flow	6.18.66-r1	kmod-nf-flow	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-ipt	6.18.66-r1	kmod-nf-ipt	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-ipt6	6.18.66-r1	kmod-nf-ipt6	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-log	6.18.66-r1	kmod-nf-log	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-nat	6.18.66-r1	kmod-nf-nat	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-reject	6.18.66-r1	kmod-nf-reject	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-reject6	6.18.66-r1	kmod-nf-reject6	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-tproxy	6.18.66-r1	kmod-nf-tproxy	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nf-xtables	6.18.66-r1	kmod-nf-xtables	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nfnetlink	6.18.66-r1	kmod-nfnetlink	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nft-compat	6.18.66-r1	kmod-nft-compat	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nft-core	6.18.66-r1	kmod-nft-core	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nft-fib	6.18.66-r1	kmod-nft-fib	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nft-nat	6.18.66-r1	kmod-nft-nat	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nft-offload	6.18.66-r1	kmod-nft-offload	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nft-tproxy	6.18.66-r1	kmod-nft-tproxy	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-nls-base	6.18.66-r1	kmod-nls-base	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-ppp	6.18.66-r1	kmod-ppp	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-pppoe	6.18.66-r1	kmod-pppoe	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-pppox	6.18.66-r1	kmod-pppox	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-qca-dsa-nss	6.18.66-r1	kmod-qca-dsa-nss	package/kernel/qca-dsa-nss/Makefile	GPL-2.0-only	
+kmod-qca-dwmac-nss	6.18.66-r2	kmod-qca-dwmac-nss	package/kernel/qca-dwmac-nss/Makefile	GPL-2.0-only	
+kmod-qca-nss-drv	6.18.66.14.0.2026.07.29~705629dab29e45e1fbfe57c4fcba73f3d58dee24-r25	kmod-qca-nss-drv	package/feeds/nss/qca-nss-drv/Makefile		
+kmod-qca-nss-drv-pppoe	6.18.66.12.5.2024.09.11~51be82d-r8	kmod-qca-nss-drv-pppoe	package/feeds/nss/qca-nss-clients/Makefile		
+kmod-qca-nss-drv-vlan-mgr	6.18.66.12.5.2024.09.11~51be82d-r8	kmod-qca-nss-drv-vlan-mgr	package/feeds/nss/qca-nss-clients/Makefile		
+kmod-qca-nss-ecm	6.18.66.14.0.2026.09.06~7894b769eeb64f1c44fde547a107a8b866997590-r7	kmod-qca-nss-ecm	package/feeds/nss/qca-nss-ecm/Makefile		
+kmod-qca8337-nss	6.18.66-r2	kmod-qca8337-nss	package/kernel/qca8337-nss/Makefile	GPL-2.0-only	
+kmod-qcom-qmi-helpers	6.18.66.7.2-r20	kmod-qcom-qmi-helpers	package/kernel/mac80211/Makefile	GPL-2.0-only	COPYING
+kmod-qrtr	6.18.66-r1	kmod-qrtr	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-qrtr-smd	6.18.66-r1	kmod-qrtr-smd	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-rtl8367s-nss	6.18.66-r1	kmod-rtl8367s-nss	package/kernel/rtl8367s-nss/Makefile	GPL-2.0-only	
+kmod-slhc	6.18.66-r1	kmod-slhc	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-thermal	6.18.66-r1	kmod-thermal	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-tun	6.18.66-r1	kmod-tun	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-usb-common	6.18.66-r1	kmod-usb-common	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-usb-core	6.18.66-r1	kmod-usb-core	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-usb-dwc3	6.18.66-r1	kmod-usb-dwc3	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-usb-dwc3-qcom	6.18.66-r1	kmod-usb-dwc3-qcom	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-usb-roles	6.18.66-r1	kmod-usb-roles	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-usb-xhci-hcd	6.18.66-r1	kmod-usb-xhci-hcd	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-usb3	6.18.66-r1	kmod-usb3	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+kmod-veth	6.18.66-r1	kmod-veth	package/kernel/linux/Makefile	GPL-2.0-only	COPYING
+libatomic1	15.3.0-r5	libatomic	package/libs/toolchain/Makefile	GPL-3.0-with-GCC-exception	
+libattr	2.6.0-r1	libattr	package/feeds/packages/attr/Makefile	LGPL-2.1-or-later	doc/COPYING.LGPL
+libavahi-client	0.9_rc5-r1	libavahi-client	package/feeds/packages/avahi/Makefile	LGPL-2.1-or-later	LICENSE
+libavahi-dbus-support	0.9_rc5-r1	libavahi-dbus-support	package/feeds/packages/avahi/Makefile	LGPL-2.1-or-later	LICENSE
+libblkid1	2.42.2-r1	libblkid	package/utils/util-linux/Makefile	LGPL-2.1-or-later	Documentation/licenses/COPYING.LGPL-2.1-or-later
+libblobmsg-json20261127	2026.11.27~18441876-r1	libblobmsg-json	package/libs/libubox/Makefile	ISC	
+libbpf1	1.8.0-r1	libbpf	package/libs/libbpf/Makefile	LGPL-2.1 OR BSD-2-Clause	
+libc	1.2.6-r5	libc	package/libs/toolchain/Makefile	GPL-3.0-with-GCC-exception	
+libcap	2.69-r1	libcap	package/libs/libcap/Makefile	GPL-2.0-only	License
+libcomerr0	1.47.4-r1	libcomerr	package/utils/e2fsprogs/Makefile	GPL-2.0	NOTICE
+libcurl4	8.23.0-r2	libcurl	package/feeds/packages/curl/Makefile	MIT	COPYING
+libdaemon	0.14-r5	libdaemon	package/feeds/packages/libdaemon/Makefile		
+libdbus	1.16.2-r4	libdbus	package/feeds/packages/dbus/Makefile	AFL-2.1	COPYING
+libe2p2	1.47.4-r1	libe2p	package/utils/e2fsprogs/Makefile	GPL-2.0	NOTICE
+libelf1	0.196-r1	libelf	package/libs/elfutils/Makefile	GPL-2.0-or-later LGPL-3.0-or-later	COPYING COPYING-GPLV2 COPYING-LGPLV3
+libexpat	2.8.5-r1	libexpat	package/feeds/packages/expat/Makefile	MIT	COPYING
+libext2fs2	1.47.4-r1	libext2fs	package/utils/e2fsprogs/Makefile	GPL-2.0	NOTICE
+libgcc1	15.3.0-r5	libgcc	package/libs/toolchain/Makefile	GPL-3.0-with-GCC-exception	
+libgmp10	6.3.0-r2	libgmp	package/libs/gmp/Makefile	GPL-2.0-or-later	
+libgnutls	3.8.10-r2	libgnutls	package/feeds/packages/gnutls/Makefile	LGPL-2.1-or-later	LICENSE
+libiperf3	3.22.1-r3	libiperf3	package/feeds/packages/iperf3/Makefile	BSD-3-Clause	LICENSE
+libipset13	7.24-r1	libipset	package/network/utils/ipset/Makefile	GPL-2.0	
+libiptext-nft0	1.8.10-r3	libiptext-nft	package/network/utils/iptables/Makefile	GPL-2.0	
+libiptext0	1.8.10-r3	libiptext	package/network/utils/iptables/Makefile	GPL-2.0	
+libiptext6-0	1.8.10-r3	libiptext6	package/network/utils/iptables/Makefile	GPL-2.0	
+libiwinfo-data	2026.11.28~c67b30a5-r1	libiwinfo-data	package/network/utils/iwinfo/Makefile	GPL-2.0	
+libiwinfo20230701	2026.11.28~c67b30a5-r1	libiwinfo	package/network/utils/iwinfo/Makefile	GPL-2.0	
+libjson-c5	0.19-r3	libjson-c	package/libs/libjson-c/Makefile	MIT	COPYING
+libjson-script20261127	2026.11.27~18441876-r1	libjson-script	package/libs/libubox/Makefile	ISC	
+liblua5.1.5	5.1.5-r11	liblua	package/utils/lua/Makefile	MIT	COPYRIGHT
+liblucihttp-lua	2023.03.15~9b5b683f-r1	liblucihttp-lua	package/feeds/luci/lucihttp/Makefile	ISC	LICENSE
+liblucihttp-ucode	2023.03.15~9b5b683f-r1	liblucihttp-ucode	package/feeds/luci/lucihttp/Makefile	ISC	LICENSE
+liblucihttp0	2023.03.15~9b5b683f-r1	liblucihttp	package/feeds/luci/lucihttp/Makefile	ISC	LICENSE
+libmbedtls21	3.6.8-r2	libmbedtls	package/libs/mbedtls/Makefile	GPL-2.0-or-later	LICENSE
+libmnl0	1.0.5-r2	libmnl	package/libs/libmnl/Makefile	LGPL-2.1+	COPYING
+libncurses6	6.6.20260801-r2	libncurses	package/libs/ncurses/Makefile	MIT	README
+libnetfilter-conntrack3	1.1.1-r1	libnetfilter-conntrack	package/libs/libnetfilter-conntrack/Makefile	GPL-2.0-or-later	COPYING
+libnettle8	3.10.2-r1	libnettle	package/libs/nettle/Makefile	GPL-2.0-or-later	COPYING.LESSERv3 COPYINGv2 COPYINGv3
+libnfnetlink0	1.0.2-r1	libnfnetlink	package/libs/libnfnetlink/Makefile	GPL-2.0+	
+libnftnl11	1.3.2-r1	libnftnl	package/libs/libnftnl/Makefile	GPL-2.0-or-later	COPYING
+libnghttp2-14	1.70.0-r1	libnghttp2	package/feeds/packages/nghttp2/Makefile	MIT	COPYING
+libnl-tiny1	2025.12.02~40493a65-r1	libnl-tiny	package/libs/libnl-tiny/Makefile	LGPL-2.1	
+libopenssl3	3.5.9-r2	libopenssl	package/libs/openssl/Makefile	Apache-2.0	LICENSE.txt
+libpcre2	10.49-r2	libpcre2	package/libs/pcre2/Makefile	BSD-3-Clause	LICENCE.md
+libpopt0	1.19-r1	libpopt	package/libs/popt/Makefile	MIT	
+libpthread	1.2.6-r5	libpthread	package/libs/toolchain/Makefile	GPL-3.0-with-GCC-exception	
+libreadline8	8.3-r1	libreadline	package/libs/readline/Makefile	GPL-3.0-or-later	COPYING
+librt	1.2.6-r5	librt	package/libs/toolchain/Makefile	GPL-3.0-with-GCC-exception	
+libruby4.0	4.0.10-r1	libruby	package/feeds/packages/ruby/Makefile	BSD-2-Clause	COPYING LICENSE LICENSE.txt BSDL
+libsmartcols1	2.42.2-r1	libsmartcols	package/utils/util-linux/Makefile	LGPL-2.1-or-later	Documentation/licenses/COPYING.LGPL-2.1-or-later
+libss2	1.47.4-r1	libss	package/utils/e2fsprogs/Makefile	GPL-2.0	NOTICE
+libtasn1	4.19.0-r2	libtasn1	package/feeds/packages/libtasn1/Makefile	LGPL-2.1-or-later	COPYING.LIB
+libtirpc	1.3.7-r2	libtirpc	package/feeds/packages/libtirpc/Makefile	BSD-3-Clause	COPYING
+libubox20261127	2026.11.27~18441876-r1	libubox	package/libs/libubox/Makefile	ISC	
+libubus-lua	2026.11.23~faa929a7-r1	libubus-lua	package/system/ubus/Makefile	LGPL-2.1	
+libubus20261123	2026.11.23~faa929a7-r1	libubus	package/system/ubus/Makefile	LGPL-2.1	
+libuci20250120	2025.12.02~66127cd7-r1	libuci	package/system/uci/Makefile	LGPL-2.1	
+libuclient20201210	2026.11.27~bdfafcd6-r1	libuclient	package/libs/uclient/Makefile	ISC	
+libucode20261009	2026.10.28~dfc64d41-r1	libucode	package/utils/ucode/Makefile	ISC	
+libudebug	2026.09.25~6726e98a	libudebug	package/libs/udebug/Makefile	GPL-2.0	
+liburing	2.14-r1	liburing	package/feeds/packages/liburing/Makefile	MIT	COPYING
+libustream-mbedtls20201210	2026.03.01~99f1c0db-r1	libustream-mbedtls	package/libs/ustream-ssl/Makefile	ISC	
+libuuid1	2.42.2-r1	libuuid	package/utils/util-linux/Makefile	BSD-3-Clause	Documentation/licenses/COPYING.BSD-3-Clause
+libxtables12	1.8.10-r3	libxtables	package/network/utils/iptables/Makefile	GPL-2.0	
+libyaml	0.2.5-r2	libyaml	package/feeds/packages/yaml/Makefile	MIT	License
+logd	2026.11.15~b0635f42-r1	logd	package/system/ubox/Makefile	GPL-2.0	
+losetup	2.42.2-r1	losetup	package/utils/util-linux/Makefile	GPL-2.0-or-later	Documentation/licenses/COPYING.GPL-2.0-or-later
+lua	5.1.5-r11	lua	package/utils/lua/Makefile	MIT	COPYRIGHT
+luci-app-firewall	26.342.72914~c6f2c57	luci-app-firewall	package/feeds/luci/luci-app-firewall/Makefile	Apache-2.0	
+luci-app-kucat-config	2.2.1-r20260312	luci-app-kucat-config	package/third-party/kucat-config/Makefile		
+luci-app-mwan3	26.342.72914~c6f2c57	luci-app-mwan3	package/feeds/luci/luci-app-mwan3/Makefile	GPL-2.0	
+luci-app-openclash	0.48.002	luci-app-openclash	package/third-party/openclash/luci-app-openclash/Makefile		
+luci-app-samba4	26.342.72914~c6f2c57	luci-app-samba4	package/feeds/luci/luci-app-samba4/Makefile	Apache-2.0	
+luci-app-tailscale-community	26.342.72914~c6f2c57	luci-app-tailscale-community	package/feeds/luci/luci-app-tailscale-community/Makefile		
+luci-app-uhttpd	26.342.72914~c6f2c57	luci-app-uhttpd	package/feeds/luci/luci-app-uhttpd/Makefile	Apache-2.0	
+luci-app-wol	26.342.72914~c6f2c57	luci-app-wol	package/feeds/luci/luci-app-wol/Makefile	Apache-2.0	
+luci-base	26.342.72914~c6f2c57	luci-base	package/feeds/luci/luci-base/Makefile	Apache-2.0	LICENSE NOTICE
+luci-compat	26.342.72914~c6f2c57	luci-compat	package/feeds/luci/luci-compat/Makefile	Apache-2.0	
+luci-i18n-base-zh-cn	26.342.72914~c6f2c57	luci-i18n-base-zh-cn	package/feeds/luci/luci-base/Makefile	Apache-2.0	LICENSE NOTICE
+luci-i18n-firewall-zh-cn	26.342.72914~c6f2c57	luci-i18n-firewall-zh-cn	package/feeds/luci/luci-app-firewall/Makefile	Apache-2.0	
+luci-i18n-kucat-config-zh-cn	26.071.61416~e51de5e	luci-i18n-kucat-config-zh-cn	package/third-party/kucat-config/Makefile		
+luci-i18n-mwan3-zh-cn	26.342.72914~c6f2c57	luci-i18n-mwan3-zh-cn	package/feeds/luci/luci-app-mwan3/Makefile	GPL-2.0	
+luci-i18n-samba4-zh-cn	26.342.72914~c6f2c57	luci-i18n-samba4-zh-cn	package/feeds/luci/luci-app-samba4/Makefile	Apache-2.0	
+luci-i18n-tailscale-community-zh-cn	26.342.72914~c6f2c57	luci-i18n-tailscale-community-zh-cn	package/feeds/luci/luci-app-tailscale-community/Makefile		
+luci-i18n-uhttpd-zh-cn	26.342.72914~c6f2c57	luci-i18n-uhttpd-zh-cn	package/feeds/luci/luci-app-uhttpd/Makefile	Apache-2.0	
+luci-i18n-wol-zh-cn	26.342.72914~c6f2c57	luci-i18n-wol-zh-cn	package/feeds/luci/luci-app-wol/Makefile	Apache-2.0	
+luci-lib-base	26.342.72914~c6f2c57	luci-lib-base	package/feeds/luci/luci-lib-base/Makefile	Apache-2.0	
+luci-lib-ip	26.342.72914~c6f2c57	luci-lib-ip	package/feeds/luci/luci-lib-ip/Makefile	Apache-2.0	
+luci-lib-jsonc	26.342.72914~c6f2c57	luci-lib-jsonc	package/feeds/luci/luci-lib-jsonc/Makefile	Apache-2.0	
+luci-lib-nixio	26.342.72914~c6f2c57	luci-lib-nixio	package/feeds/luci/luci-lib-nixio/Makefile	Apache-2.0	
+luci-lib-uqr	26.342.72914~c6f2c57	luci-lib-uqr	package/feeds/luci/luci-lib-uqr/Makefile	MIT	
+luci-light	26.342.72914~c6f2c57	luci-light	package/feeds/luci/luci-light/Makefile	Apache-2.0	
+luci-lua-runtime	26.342.72914~c6f2c57	luci-lua-runtime	package/feeds/luci/luci-lua-runtime/Makefile	Apache-2.0	
+luci-mod-admin-full	26.342.72914~c6f2c57	luci-mod-admin-full	package/feeds/luci/luci-mod-admin-full/Makefile	Apache-2.0	
+luci-mod-network	26.342.72914~c6f2c57	luci-mod-network	package/feeds/luci/luci-mod-network/Makefile	Apache-2.0	
+luci-mod-status	26.342.72914~c6f2c57	luci-mod-status	package/feeds/luci/luci-mod-status/Makefile	Apache-2.0	
+luci-mod-system	26.342.72914~c6f2c57	luci-mod-system	package/feeds/luci/luci-mod-system/Makefile	Apache-2.0	
+luci-proto-ipv6	26.342.72914~c6f2c57	luci-proto-ipv6	package/feeds/luci/luci-proto-ipv6/Makefile	Apache-2.0	
+luci-proto-ppp	26.342.72914~c6f2c57	luci-proto-ppp	package/feeds/luci/luci-proto-ppp/Makefile	Apache-2.0	
+luci-theme-bootstrap	26.342.72914~c6f2c57	luci-theme-bootstrap	package/feeds/luci/luci-theme-bootstrap/Makefile	Apache-2.0	
+luci-theme-kucat	3.3.2-r20260329	luci-theme-kucat	package/third-party/kucat/Makefile		
+mtd	29	mtd	package/system/mtd/Makefile	GPL-2.0+	
+mwan3	2.12.5-r1	mwan3	package/feeds/packages/mwan3/Makefile	GPL-2.0	
+netifd	2026.11.23~bd6f4d48-r1	netifd	package/network/config/netifd/Makefile	GPL-2.0	
+nftables-json	1.1.7-r1	nftables-json	package/network/utils/nftables/Makefile	GPL-2.0	COPYING
+nss-firmware	2025.05.01-r2	nss-firmware	package/feeds/nss/nss-firmware/Makefile		LICENSE.md
+nss-firmware-ipq50xx	2025.05.01-r2	nss-firmware-ipq50xx	package/feeds/nss/nss-firmware/Makefile		LICENSE.md
+nss-tools-dwmac	23	nss-tools-dwmac	package/nss/nss-tools/Makefile		
+odhcp6c	2026.06.27~10a52220-r5	odhcp6c	package/network/ipv6/odhcp6c/Makefile	GPL-2.0	
+odhcpd-ipv6only	2026.12.05~d9dd1aa8-r2	odhcpd-ipv6only	package/network/services/odhcpd/Makefile	GPL-2.0	
+openwrt-keyring	2025.12.10~f0670054-r1	openwrt-keyring	package/system/openwrt-keyring/Makefile	GPL-2.0	
+ppp	2.5.5-r2	ppp	package/network/services/ppp/Makefile	BSD-4-Clause	
+ppp-mod-pppoe	2.5.5-r2	ppp-mod-pppoe	package/network/services/ppp/Makefile	BSD-4-Clause	
+procd	2026.11.03~fb611687-r3	procd	package/system/procd/Makefile	GPL-2.0	
+procd-seccomp	2026.11.03~fb611687-r3	procd-seccomp	package/system/procd/Makefile	GPL-2.0	
+procd-ujail	2026.11.03~fb611687-r3	procd-ujail	package/system/procd/Makefile	GPL-2.0	
+rpcd	2026.10.28~469d7852-r1	rpcd	package/system/rpcd/Makefile	ISC	
+rpcd-mod-file	2026.10.28~469d7852-r1	rpcd-mod-file	package/system/rpcd/Makefile	ISC	
+rpcd-mod-iwinfo	2026.10.28~469d7852-r1	rpcd-mod-iwinfo	package/system/rpcd/Makefile	ISC	
+rpcd-mod-luci	20261205-r1	rpcd-mod-luci	package/feeds/luci/rpcd-mod-luci/Makefile	Apache-2.0	
+rpcd-mod-rrdns	20170710	rpcd-mod-rrdns	package/feeds/luci/rpcd-mod-rrdns/Makefile	Apache-2.0	
+rpcd-mod-ucode	2026.10.28~469d7852-r1	rpcd-mod-ucode	package/system/rpcd/Makefile	ISC	
+ruby	4.0.10-r1	ruby	package/feeds/packages/ruby/Makefile	BSD-2-Clause	COPYING LICENSE LICENSE.txt BSDL
+ruby-bigdecimal	4.0.10-r1	ruby-bigdecimal	package/feeds/packages/ruby/Makefile	BSD-2-Clause	COPYING LICENSE LICENSE.txt BSDL
+ruby-date	4.0.10-r1	ruby-date	package/feeds/packages/ruby/Makefile	BSD-2-Clause	COPYING LICENSE LICENSE.txt BSDL
+ruby-digest	4.0.10-r1	ruby-digest	package/feeds/packages/ruby/Makefile	BSD-2-Clause	COPYING LICENSE LICENSE.txt BSDL
+ruby-enc	4.0.10-r1	ruby-enc	package/feeds/packages/ruby/Makefile	BSD-2-Clause	COPYING LICENSE LICENSE.txt BSDL
+ruby-pstore	4.0.10-r1	ruby-pstore	package/feeds/packages/ruby/Makefile	BSD-2-Clause	COPYING LICENSE LICENSE.txt BSDL
+ruby-psych	4.0.10-r1	ruby-psych	package/feeds/packages/ruby/Makefile	BSD-2-Clause	COPYING LICENSE LICENSE.txt BSDL
+ruby-stringio	4.0.10-r1	ruby-stringio	package/feeds/packages/ruby/Makefile	BSD-2-Clause	COPYING LICENSE LICENSE.txt BSDL
+ruby-yaml	4.0.10-r1	ruby-yaml	package/feeds/packages/ruby/Makefile	BSD-2-Clause	COPYING LICENSE LICENSE.txt BSDL
+samba4-libs	4.24.5-r3	samba4-libs	package/feeds/packages/samba4/Makefile	GPL-3.0-only	COPYING
+samba4-server	4.24.5-r3	samba4-server	package/feeds/packages/samba4/Makefile	GPL-3.0-only	COPYING
+tailscale	1.106.4-r1	tailscale	package/feeds/packages/tailscale/Makefile	BSD-3-Clause	LICENSE
+terminfo	6.6.20260801-r2	terminfo	package/libs/ncurses/Makefile	MIT	README
+ubi-utils	2.3.1-r1	ubi-utils	package/utils/mtd-utils/Makefile	GPLv2	
+uboot-envtools	2026.10-r6	uboot-envtools	package/boot/uboot-tools/Makefile	GPL-2.0 GPL-2.0+	Licenses/README
+ubox	2026.11.15~b0635f42-r1	ubox	package/system/ubox/Makefile	GPL-2.0	
+ubus	2026.11.23~faa929a7-r1	ubus	package/system/ubus/Makefile	LGPL-2.1	
+ubusd	2026.11.23~faa929a7-r1	ubusd	package/system/ubus/Makefile	LGPL-2.1	
+uci	2025.12.02~66127cd7-r1	uci	package/system/uci/Makefile	LGPL-2.1	
+uclient-fetch	2026.11.27~bdfafcd6-r1	uclient-fetch	package/libs/uclient/Makefile	ISC	
+ucode	2026.10.28~dfc64d41-r1	ucode	package/utils/ucode/Makefile	ISC	
+ucode-mod-digest	2026.10.28~dfc64d41-r1	ucode-mod-digest	package/utils/ucode/Makefile	ISC	
+ucode-mod-fs	2026.10.28~dfc64d41-r1	ucode-mod-fs	package/utils/ucode/Makefile	ISC	
+ucode-mod-html	1	ucode-mod-html	package/feeds/luci/ucode-mod-html/Makefile	ISC	
+ucode-mod-log	2026.10.28~dfc64d41-r1	ucode-mod-log	package/utils/ucode/Makefile	ISC	
+ucode-mod-lua	1	ucode-mod-lua	package/feeds/luci/ucode-mod-lua/Makefile	ISC	
+ucode-mod-math	2026.10.28~dfc64d41-r1	ucode-mod-math	package/utils/ucode/Makefile	ISC	
+ucode-mod-nl80211	2026.10.28~dfc64d41-r1	ucode-mod-nl80211	package/utils/ucode/Makefile	ISC	
+ucode-mod-rtnl	2026.10.28~dfc64d41-r1	ucode-mod-rtnl	package/utils/ucode/Makefile	ISC	
+ucode-mod-ubus	2026.10.28~dfc64d41-r1	ucode-mod-ubus	package/utils/ucode/Makefile	ISC	
+ucode-mod-uci	2026.10.28~dfc64d41-r1	ucode-mod-uci	package/utils/ucode/Makefile	ISC	
+ucode-mod-uloop	2026.10.28~dfc64d41-r1	ucode-mod-uloop	package/utils/ucode/Makefile	ISC	
+uhttpd	2026.11.05~93b05e0b-r1	uhttpd	package/network/services/uhttpd/Makefile	ISC	
+uhttpd-mod-ubus	2026.11.05~93b05e0b-r1	uhttpd-mod-ubus	package/network/services/uhttpd/Makefile	ISC	
+unzip	6.0-r9	unzip	package/feeds/packages/unzip/Makefile	BSD-4-Clause	LICENSE
+urandom-seed	3	urandom-seed	package/system/urandom-seed/Makefile	GPL-2.0-only	
+urngd	2025.10.03~f17e33d9-r1	urngd	package/system/urngd/Makefile	GPL-2.0 BSD-3-Clause	
+usign	2025.10.03~c4c72b1b-r1	usign	package/system/usign/Makefile	ISC	
+ustp	2026.10.28~1be05eb1-r2	ustp	package/network/services/ustp/Makefile	GPL-2.0	
+wget-ssl	1.25.0-r5	wget-ssl	package/feeds/packages/wget/Makefile	GPL-3.0-or-later	COPYING
+wifi-scripts	1.0-r6	wifi-scripts	package/network/config/wifi-scripts/Makefile	GPL-2.0	
+wireless-regdb	2026.09.03-r1	wireless-regdb	package/firmware/wireless-regdb/Makefile	ISC	LICENSE
+wpad-basic-mbedtls	2026.08.07~831364bf-r10	wpad-basic-mbedtls	package/network/services/hostapd/Makefile	BSD-3-Clause	
+xtables-nft	1.8.10-r3	xtables-nft	package/network/utils/iptables/Makefile	GPL-2.0	
+zlib	2.3.3-r2	zlib	package/libs/zlib/Makefile	Zlib	LICENSE.md

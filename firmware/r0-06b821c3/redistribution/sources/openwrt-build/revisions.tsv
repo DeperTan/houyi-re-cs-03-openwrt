@@ -1,0 +1,6 @@
+feeds/packages	e33b91d7d0e47d646b9eabe930bfbfd885ba88ec
+feeds/luci	c6f2c57fa2fb3e92418f4b531c874040f431e49a
+feeds/nss	d52b55b982b8e1b61e7764aeb77faaf594ae4857
+package/third-party/kucat	9a6d6edda6a50355adc6d5f50450acb3c92c332e
+package/third-party/kucat-config	e51de5e4f9c98c234777c26948ff454a2ae3dc99
+package/third-party/openclash	e553e82e01c697aefbe1555261a503f425e00ccd
