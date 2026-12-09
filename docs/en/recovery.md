@@ -21,7 +21,7 @@
 )
 ```
 
-With a Telnet-only maintenance shell (stock has no SSH), use `nc` to pull the backup to the PC. Start a listener on the PC (Linux/WSL, `192.168.68.198` is the example PC address):
+With a Telnet-only maintenance shell (stock has no SSH), use `nc` to pull the backup to the PC. Start a listener on the PC (Linux/WSL, `192.168.68.198` is the example PC address; on Windows, the repo's [`scripts/houyi-backup-receiver.ps1`](../../scripts/houyi-backup-receiver.ps1) replaces `nc -l`):
 
 ```sh
 nc -l -p 9000 > emmc-head.img.gz

@@ -2,52 +2,17 @@
 
 [中文](../install.md)
 
+Sections follow the actual order of operations on real hardware. Devices that already run a compatible U-Boot can skip Sections 2–4 and start at Section 5.
+
 ## 1. Prerequisites
 
 1. **Check the model.** Verify the label reads **`RE-CS-03`** and the device uses the stock eMMC partition layout. The original record started from `JDCOS-4.5.3.r4532`. The NSS web installation was retested with compatible U-Boot already installed. Verify other models and layouts separately.
 2. **Download the firmware.** Get `re-cs-03-nss-factory.bin` and verify its SHA-256 using the [image guide](../../firmware/README_en.md). The [older recovery image](../../firmware/README_en.md#2-older-recovery-image) is available if needed.
-3. **Back up everything**: Follow the [Backup Guide](recovery.md#pre-install-backup) to save your stock partitions and data to your PC. Use a direct Ethernet cable and stable power; unplug all other cables from the router.
+3. **Prepare one Ethernet cable and a stable power supply**, and unplug all other cables from the router. The full backup of the stock partitions happens in [Section 3](#3-back-up-the-stock-partitions).
 
-## 2. Enter U-Boot Web Recovery
+## 2. Get a root Telnet shell from stock firmware
 
-1. Connect your PC directly to the router's **WAN** port.
-2. Set your PC's Ethernet IPv4 address manually to `192.168.1.2`, subnet mask `255.255.255.0`, and leave the gateway blank.
-3. Unplug power, hold the **JOY** button, and plug power back in. Release the button once the boot LED stops blinking.
-4. Open `http://192.168.1.1/` in your browser. Confirm you see the `Firmware update` page with footer `uboot2.0 version:25.02.06`.
-
-> If the router still runs stock firmware, follow [Section 6](#6-get-a-root-telnet-shell-from-stock-firmware) to open a root Telnet shell from the stock web interface, then flash U-Boot per [Section 7](#7-flash-u-boot-from-a-maintenance-shell).
-
-## 3. Flash via U-Boot Web UI
-
-1. Select your verified **`factory.bin`** file in the `Firmware update` form and submit once.
-2. Once `UPDATE IN PROGRESS` appears, **do not power off or refresh the page**. Wait for the router to finish flashing and reboot automatically.
-
-The equivalent command-line upload (use `curl`, see the note below):
-
-```sh
-curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http://192.168.1.1/
-```
-
-> **Note:** The multipart body produced by PowerShell 7's `Invoke-WebRequest -Form` is rejected (connection reset) by the lwIP upload service inside U-Boot. On Windows, use the built-in `curl.exe` instead.
-
-## 4. First Boot
-
-1. After the reboot, move your Ethernet cable from WAN to a **LAN** port and switch your PC back to DHCP.
-2. Confirm your PC gets a `192.168.1.x` IP, open `http://192.168.1.1/` to access LuCI, verify the firmware version, and set a root password.
-3. Verify LAN access and eMMC detection, then perform one clean reboot. Proceed to [First-Time Setup](configure.md) and [Validation](validation.md).
-
-## 5. Troubleshooting
-
-* **Can't reach U-Boot**: Check that the cable is in the **WAN** port, your PC IP is `192.168.1.2/24` with no gateway, and the JOY button isn't stuck. Stop if the page or version doesn't match.
-* **No DHCP on LAN after flashing**: Set your PC to static `192.168.1.2/24` (no gateway) and test each LAN port. An existing `/overlay` partition might have kept your old LAN subnet.
-* **Still unreachable**: Follow the [Recovery Guide](recovery.md) to flash a known-good image via U-Boot.
-* **Upload connection reset instantly**: This is PowerShell 7's `Invoke-WebRequest -Form` multipart being rejected by the lwIP service inside U-Boot. Use `curl` instead (see Section 3).
-* **JOY does nothing**: Enter recovery with the physical **JOY button**, not the reset pinhole; the pinhole is only a last-resort fallback. Also note the U-Boot recovery page only listens on the **WAN** port — after flashing, move the cable back to a LAN port.
-* **Solid blue LED after flashing but LAN/Wi-Fi silent**: The system booted but networking is not up. Confirm the cable is in a LAN port and the PC is back on DHCP. If you flashed another community build, the cause may also be a switch CPU-port mapping that does not match this board (this project's image is adjusted and validated on real hardware). If it stays silent, follow the [recovery guide](recovery.md).
-
-## 6. Get a root Telnet shell from stock firmware
-
-This section explains how to obtain a root Telnet shell on the device using only the stock admin web interface — **no disassembly, no TTL serial console** — so you can complete the [backup](recovery.md#pre-install-backup) and [Section 7](#7-flash-u-boot-from-a-maintenance-shell). **Operate on your own device only.**
+This section explains how to obtain a root Telnet shell on the device using only the stock admin web interface — **no disassembly, no TTL serial console** — so you can complete [Section 3](#3-back-up-the-stock-partitions) and [Section 4](#4-flash-u-boot-from-a-maintenance-shell). **Operate on your own device only.**
 
 The stock management API's `set_port_forward` endpoint parses the `src-dport` port number and passes the remainder of the field to a shell, so setting it to `1234;` followed by a backtick-quoted command executes that command. Versions verified injectable: `4.3.1.r4318`, `4.5.3.r4532`, `4.5.3.r4546` (on the test unit both slot A `4.5.3.r4532` and slot B `4.5.2.r4522` worked). Newer builds may be patched — whether the injection succeeds is itself the version check.
 
@@ -79,17 +44,24 @@ curl -s http://192.168.68.1/jdcapi \
 
 ### Step 3: Log in over Telnet
 
-Once port 23 is open, log in as `root` with the stock admin password. Windows ships no Telnet client; use PuTTY (connection type Telnet) or `telnet` inside WSL. In the shell, complete the [backup](recovery.md#pre-install-backup) first, then follow [Section 7](#7-flash-u-boot-from-a-maintenance-shell).
+Once port 23 is open, log in as `root` with the stock admin password. Windows ships no Telnet client; use PuTTY (connection type Telnet), `telnet` inside WSL, or the repo's [`scripts/houyi-telnet.ps1`](../../scripts/houyi-telnet.ps1) (handles Telnet negotiation; see its header comment for usage).
 
 > **Notes:**
 > - The injected port-forward entries stay in the stock config and are wiped together with the stock system once OpenWrt is installed; no manual cleanup is needed.
 > - If the injection fails (a non-`[0,...]` response, or port 23 never opens), the current firmware is patched. Do not keep retrying; use a TTL serial console instead.
 
-## 7. Flash U-Boot from a maintenance shell
+## 3. Back up the stock partitions
+
+Once you have the root shell, complete the backup before writing anything. The full procedure (partition checks, the `566,818`-sector head backup, checksum verification) is in the [backup guide](recovery.md#pre-install-backup). Key points:
+
+* The first `566,818` 512-byte sectors of the eMMC cover the primary GPT, boot partitions, both `APPSBL` slots, `ART` calibration data, the stock kernel and rootfs, and `p22` — your last-resort recovery image.
+* With Telnet only, stream the backup to the PC with `nc` (commands in the backup guide); on Windows, the repo's [`scripts/houyi-backup-receiver.ps1`](../../scripts/houyi-backup-receiver.ps1) replaces `nc -l` on the PC side.
+
+## 4. Flash U-Boot from a maintenance shell
 
 The original installation used the stock management API to sign in. A root Telnet shell on the device fetched the image from the PC and wrote it locally to `0:APPSBL` (p11) and `0:APPSBL_1` (p12). Both read-back MD5 hashes matched the staged image. The management API then requested a reboot. OpenWrt was installed later through the U-Boot recovery page.
 
-The steps below start with an **existing, supported root maintenance shell** and use SSH and file transfer as examples. Complete the [off-device backup](recovery.md#pre-install-backup) and confirm `dd` and `sha256sum` are available in the shell. Stop at the read-only checks if any partition value differs.
+The steps below start with an **existing root maintenance shell** (see Section 2) and use SSH and file transfer as examples. Complete the [off-device backup](recovery.md#pre-install-backup) and confirm `dd` and `sha256sum` are available in the shell. Stop at the read-only checks if any partition value differs.
 
 ### Step 1: Prepare the 640 KiB U-Boot image on your PC
 
@@ -105,7 +77,7 @@ Prepare the pinned [`uboot.mbn`](https://raw.githubusercontent.com/pmyy-wt/jdc_r
 )
 ```
 
-If the maintenance shell supports SCP, replace `ROUTER` and run `scp ./uboot-640k.bin root@ROUTER:/tmp/uboot-640k.bin` from your PC. With Telnet only, serve the file over HTTP temporarily (e.g. `python3 -m http.server 8000` on the PC) and fetch it on the router with `wget -O /tmp/uboot-640k.bin http://<PC-IP>:8000/uboot-640k.bin` (stock busybox includes `wget`), then verify with `sha256sum` on the router.
+If the maintenance shell supports SCP, replace `ROUTER` and run `scp ./uboot-640k.bin root@ROUTER:/tmp/uboot-640k.bin` from your PC. With Telnet only, serve the file over HTTP temporarily (e.g. `python3 -m http.server 8000` on the PC, or [`scripts/houyi-file-server.ps1`](../../scripts/houyi-file-server.ps1) on Windows) and fetch it on the router with `wget -O /tmp/uboot-640k.bin http://<PC-IP>:8000/uboot-640k.bin` (stock busybox includes `wget`), then verify with `sha256sum` on the router.
 
 ### Step 2: Verify the partition table
 
@@ -165,4 +137,39 @@ Run the following from the device's maintenance shell. It checks both slots and 
 )
 ```
 
-Once both slots pass verification, follow [Section 2](#2-enter-u-boot-web-recovery) to verify JOY power-on and the U-Boot recovery page version, then install OpenWrt. This procedure writes only the two `APPSBL` slots.
+Once both slots pass verification, follow [Section 5](#5-enter-u-boot-web-recovery) to verify JOY power-on and the U-Boot recovery page version, then install OpenWrt. This procedure writes only the two `APPSBL` slots.
+
+## 5. Enter U-Boot Web Recovery
+
+1. Connect your PC directly to the router's **WAN** port.
+2. Set your PC's Ethernet IPv4 address manually to `192.168.1.2`, subnet mask `255.255.255.0`, and leave the gateway blank.
+3. Unplug power, hold the **JOY** button, and plug power back in. Release the button once the boot LED stops blinking.
+4. Open `http://192.168.1.1/` in your browser. Confirm you see the `Firmware update` page with footer `uboot2.0 version:25.02.06`.
+
+## 6. Flash via U-Boot Web UI
+
+1. Select your verified **`factory.bin`** file in the `Firmware update` form and submit once.
+2. Once `UPDATE IN PROGRESS` appears, **do not power off or refresh the page**. Wait for the router to finish flashing and reboot automatically.
+
+The equivalent command-line upload (use `curl`, see the note below):
+
+```sh
+curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http://192.168.1.1/
+```
+
+> **Note:** The multipart body produced by PowerShell 7's `Invoke-WebRequest -Form` is rejected (connection reset) by the lwIP upload service inside U-Boot. On Windows, use the built-in `curl.exe` instead.
+
+## 7. First Boot
+
+1. After the reboot, move your Ethernet cable from WAN to a **LAN** port and switch your PC back to DHCP.
+2. Confirm your PC gets a `192.168.1.x` IP, open `http://192.168.1.1/` to access LuCI, verify the firmware version, and set a root password.
+3. Verify LAN access and eMMC detection, then perform one clean reboot. Proceed to [First-Time Setup](configure.md) and [Validation](validation.md).
+
+## 8. Troubleshooting
+
+* **Can't reach U-Boot**: Check that the cable is in the **WAN** port, your PC IP is `192.168.1.2/24` with no gateway, and the JOY button isn't stuck. Stop if the page or version doesn't match.
+* **No DHCP on LAN after flashing**: Set your PC to static `192.168.1.2/24` (no gateway) and test each LAN port. An existing `/overlay` partition might have kept your old LAN subnet.
+* **Still unreachable**: Follow the [Recovery Guide](recovery.md) to flash a known-good image via U-Boot.
+* **Upload connection reset instantly**: This is PowerShell 7's `Invoke-WebRequest -Form` multipart being rejected by the lwIP service inside U-Boot. Use `curl` instead (see Section 6).
+* **JOY does nothing**: Enter recovery with the physical **JOY button**, not the reset pinhole; the pinhole is only a last-resort fallback. Also note the U-Boot recovery page only listens on the **WAN** port — after flashing, move the cable back to a LAN port.
+* **Solid blue LED after flashing but LAN/Wi-Fi silent**: The system booted but networking is not up. Confirm the cable is in a LAN port and the PC is back on DHCP. If you flashed another community build, the cause may also be a switch CPU-port mapping that does not match this board (this project's image is adjusted and validated on real hardware). If it stays silent, follow the [recovery guide](recovery.md).

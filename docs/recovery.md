@@ -21,7 +21,7 @@
 )
 ```
 
-只有 Telnet 维护终端（原厂系统没有 SSH）时，用 `nc` 把备份传回电脑。电脑（Linux/WSL，IP 以 `192.168.68.198` 为例）先监听：
+只有 Telnet 维护终端（原厂系统没有 SSH）时，用 `nc` 把备份传回电脑。电脑（Linux/WSL，IP 以 `192.168.68.198` 为例）先监听（Windows 可用仓库自带的 [`scripts/houyi-backup-receiver.ps1`](../scripts/houyi-backup-receiver.ps1) 代替 `nc -l`）：
 
 ```sh
 nc -l -p 9000 > emmc-head.img.gz

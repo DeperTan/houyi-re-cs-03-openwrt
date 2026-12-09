@@ -13,7 +13,7 @@
 ## 2. 免拆刷机
 
 1. 确认机身铭牌和分区布局，按[备份指南](docs/recovery.md#刷机前备份)保存本机引导、ART 和数据。
-2. 原厂系统按[免拆机开启 Telnet 终端](docs/install.md#6-从原厂后台开启免拆机-telnet-终端)取得 root 后，按[写入 U-Boot](docs/install.md#7-通过维护终端写入-u-boot)操作；已有兼容 U-Boot 的设备直接按[网页刷机步骤](docs/install.md#3-通过-u-boot-网页刷机)安装。
+2. 原厂系统按[免拆机开启 Telnet 终端](docs/install.md#2-从原厂后台开启免拆机-telnet-终端)取得 root，按[备份指南](docs/recovery.md#刷机前备份)完成备份后，再[写入 U-Boot](docs/install.md#4-通过维护终端写入-u-boot)；已有兼容 U-Boot 的设备直接按[网页刷机步骤](docs/install.md#6-通过-u-boot-网页刷机)安装。
 3. 重启后把网线接回 LAN，恢复电脑 DHCP，打开 LuCI 核对版本。
 
 ## 3. 配置与验收
