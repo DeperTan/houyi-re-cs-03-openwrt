@@ -1,0 +1,15 @@
+/out/
+/build/
+/firmware/local/
+*.img
+*.img.gz
+*.bin
+*.mbn
+*.itb
+*.tar.gz
+*.tar.zst
+*.pem
+*.key
+key-build
+*.state
+__pycache__/

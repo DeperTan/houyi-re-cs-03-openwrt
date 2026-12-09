@@ -1,0 +1,519 @@
+diff --git a/package/firmware/ipq-wifi/Makefile b/package/firmware/ipq-wifi/Makefile
+index 01d8412..e12aae0 100644
+--- a/package/firmware/ipq-wifi/Makefile
++++ b/package/firmware/ipq-wifi/Makefile
+@@ -21,7 +21,7 @@ endef
+ # so the upstream checkout that every other board relies on still lands.
+ define Build/Prepare
+ 	$(call Build/Prepare/Default,)
+-	$(if $(wildcard ./files/*),$(CP) ./files/* $(PKG_BUILD_DIR)/)
++	$(if $(wildcard ./files/*),$(CP) ./files/board-* $(PKG_BUILD_DIR)/)
+ endef
+ 
+ # Use ath10k-bdencoder from https://github.com/qca/qca-swiss-army-knife.git
+@@ -72,6 +72,7 @@ ALLWIFIBOARDS:= \
+ 	iodata_wn-dax3000gr \
+ 	jdcloud_re-cs-02 \
+ 	jdcloud_re-ss-01 \
++	jdcloud_re-cs-03 \
+ 	link_nn6000 \
+ 	linksys_homewrk \
+ 	linksys_mr2000 \
+@@ -310,6 +311,7 @@ $(eval $(call generate-ipq-wifi-package,ignitenet_ss-w2-ac2600,Ignitenet SS-W2-A
+ $(eval $(call generate-ipq-wifi-package,iodata_wn-dax3000gr,I-O DATA WN-DAX3000GR))
+ $(eval $(call generate-ipq-wifi-package,jdcloud_re-cs-02,JDCloud RE-CS-02))
+ $(eval $(call generate-ipq-wifi-package,jdcloud_re-ss-01,JDCloud RE-SS-01))
++$(eval $(call generate-ipq-wifi-package,jdcloud_re-cs-03,JDCloud RE-CS-03))
+ $(eval $(call generate-ipq-wifi-package,link_nn6000,Link NN6000))
+ $(eval $(call generate-ipq-wifi-package,linksys_homewrk,Linksys HomeWRK))
+ $(eval $(call generate-ipq-wifi-package,linksys_mr2000,Linksys MR2000))
+diff --git a/package/nss/nss-tools/files/nss-dwmac.defaults b/package/nss/nss-tools/files/nss-dwmac.defaults
+index 4a49586..feb77e5 100644
+--- a/package/nss/nss-tools/files/nss-dwmac.defaults
++++ b/package/nss/nss-tools/files/nss-dwmac.defaults
+@@ -281,6 +281,17 @@ nss_dwmac_board_defaults() {
+ 		switch_args=''
+ 		vtu=''
+ 		;;
++	jdcloud,re-cs-03)
++		fw_mask='0x3'
++		trunk='eth1'
++		trunk_if='1'
++		extra_ports='0:wan'
++		wan_on_trunk=0
++		fabric='qca8337'
++		switch_dev='90000.mdio-1:11'
++		switch_args='cpu_port=6 ports=0x4e wake_phys=90000.mdio-1:00,90000.mdio-1:01,90000.mdio-1:02'
++		vtu=''
++		;;
+ 	tplink,ex511-v2)
+ 		# RTL8367D (not a QCA8337) at MDIO addr 29 on mdio1, driven by the
+ 		# rtl8365mb DSA driver. port 6 = CPU on gmac1 (SGMII 1G, eth0),
+diff --git a/target/linux/qualcommax/dts/ipq5018-re-cs-03.dts b/target/linux/qualcommax/dts/ipq5018-re-cs-03.dts
+new file mode 100644
+index 0000000..14584b0
+--- /dev/null
++++ b/target/linux/qualcommax/dts/ipq5018-re-cs-03.dts
+@@ -0,0 +1,397 @@
++/dts-v1/;
++
++#include "ipq5018.dtsi"
++#include "ipq5018-ess.dtsi"
++#include "ipq5018-nss.dtsi"
++#include "ipq5018-qcn6122.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/leds/common.h>
++
++/ {
++	model = "JDCloud RE-CS-03";
++	compatible = "jdcloud,re-cs-03", "qcom,ipq5018";
++
++	aliases {
++		led-boot = &led_system_blue;
++		led-failsafe = &led_system_red;
++		led-running = &led_system_blue;
++		led-upgrade = &led_system_red;
++		serial0 = &blsp1_uart1;
++		sdhc1 = &sdhc_1;
++		ethernet0 = &gmac0;
++		ethernet1 = &gmac1;
++		label-mac-device = &gmac1;
++	};
++
++	chosen {
++		bootargs-append = " swiotlb=1 coherent_pool=2M fstools_partname_fallback_scan=1";
++		stdout-path = "serial0:115200n8";
++	};
++
++	reserved-memory {
++		q6_region_qcn6122_1: q6-region-qcn6122-1@4d200000 {
++			reg = <0x0 0x4d200000 0x0 0xd00000>;
++			no-map;
++		};
++
++		m3_dump_qcn6122_1: m3-dump-qcn6122-1@4df00000 {
++			reg = <0x0 0x4df00000 0x0 0x100000>;
++			no-map;
++		};
++	};
++
++	keys {
++		compatible = "gpio-keys";
++		pinctrl-0 = <&button_pins>;
++		pinctrl-names = "default";
++
++		wps-button {
++			label = "wps";
++			linux,code = <KEY_WPS_BUTTON>;
++			gpios = <&tlmm 38 GPIO_ACTIVE_LOW>;
++			linux,input-type = <1>;
++			debounce-interval = <60>;
++		};
++
++		reset-button {
++			label = "reset";
++			linux,code = <KEY_RESTART>;
++			gpios = <&tlmm 25 GPIO_ACTIVE_LOW>;
++			linux,input-type = <1>;
++			debounce-interval = <60>;
++		};
++	};
++
++	leds {
++		compatible = "gpio-leds";
++		pinctrl-0 = <&leds_pins>;
++		pinctrl-names = "default";
++
++		led_system_red: red {
++			color = <LED_COLOR_ID_RED>;
++			function = LED_FUNCTION_POWER;
++			gpios = <&tlmm 33 GPIO_ACTIVE_HIGH>;
++		};
++
++		green {
++			color = <LED_COLOR_ID_GREEN>;
++			function = LED_FUNCTION_POWER;
++			gpios = <&tlmm 32 GPIO_ACTIVE_HIGH>;
++			//default-state = "on";
++		};
++
++		led_system_blue: blue {
++			color = <LED_COLOR_ID_BLUE>;
++			function = LED_FUNCTION_POWER;
++			gpios = <&tlmm 31 GPIO_ACTIVE_HIGH>;
++		};
++	};
++};
++
++&sdhc_1 {
++	status = "okay";
++
++	pinctrl-0 = <&emmc_pins>;
++	pinctrl-names = "default";
++
++	max-frequency = <192000000>;
++
++	/delete-property/ mmc-hs400-1_8v;
++	mmc-hs200-1_8v;
++	mmc-ddr-1_8v;
++};
++
++&sleep_clk {
++	clock-frequency = <32000>;
++};
++
++&xo_board_clk {
++	clock-frequency = <24000000>;
++	clock-div = <4>;
++	clock-mult = <1>;
++};
++
++&blsp1_uart1 {
++	status = "okay";
++
++	pinctrl-0 = <&serial_0_pins>;
++	pinctrl-names = "default";
++};
++
++&prng {
++	status = "okay";
++};
++
++&qfprom {
++	status = "okay";
++};
++
++&qpic_bam {
++	status = "okay";
++};
++
++&tlmm {
++	button_pins: button-state {
++		pins = "gpio25", "gpio38";
++		function = "gpio";
++		drive-strength = <8>;
++		bias-pull-up;
++	};
++
++	mdio1_pins: mdio-state {
++		mdc-pins {
++			pins = "gpio36";
++			function = "mdc";
++			drive-strength = <8>;
++			bias-pull-up;
++		};
++
++		mdio-pins {
++			pins = "gpio37";
++			function = "mdio";
++			drive-strength = <8>;
++			bias-pull-up;
++		};
++	};
++	
++	leds_pins: leds-pins {
++		mux {
++			pins = "gpio31", "gpio32", "gpio33";
++			function = "gpio";
++			drive-strength = <8>;
++			bias-pull-down;
++			output-low;
++		};
++	};
++
++	emmc_pins: emmc-pins {
++		clk-pins {
++			pins = "gpio9";
++			function = "sdc1_clk";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		cmd-pins {
++			pins = "gpio8";
++			function = "sdc1_cmd";
++			drive-strength = <8>;
++			bias-pull-up;
++		};
++
++		data-pins {
++			pins = "gpio4", "gpio5", "gpio6", "gpio7";
++			function = "sdc1_data";
++			drive-strength = <8>;
++			bias-disable;
++		};
++	};
++
++	serial_0_pins: uart0-state {
++		pins = "gpio20", "gpio21";
++		function = "blsp0_uart0";
++		bias-disable;
++	};
++};
++
++&tsens {
++	status = "okay";
++};
++
++/*
++ * ===============================================================
++ *     _______________________         _______________________
++ *    |        IPQ5018        |       |        QCA8337        |
++ *    | +------+   +--------+ |       | +--------+   +------+ |
++ *    | | MAC0 |---| GE Phy | |       | |  Phy0  |---| MAC1 | |
++ *    | +------+   +--------+ |       | +--------+   +------+ |
++ *    | +------+   +--------+ |       | +--------+   +------+ |
++ *    | | MAC1 |---| Uniphy |-+-SGMII-+-| SerDes |---| MAC6 | |
++ *    | +------+   +--------+ |       | +--------+   +------+ |
++ *    |_______________________|       |_______________________|
++ *
++ * ===============================================================
++ */
++
++ &uniphy0 {
++	status = "okay";
++
++ 	assigned-clocks = <&uniphy0 UNIPHY_CLK_REF>;
++ 	assigned-clock-rates = <UNIPHY_REFCLK_25MHZ>;
++};
++
++&gmac0 {
++	label = "wan";
++	status = "okay";
++};
++
++// MAC1 ---SGMII---> QCA8337 SerDes
++&gmac1 {
++	status = "okay";
++ 	phy-mode = "sgmii";
++
++	fixed-link {
++		speed = <1000>;
++		full-duplex;
++	};
++};
++
++&mdio0 {
++	status = "okay";
++};
++
++/*&ge_phy {
++	qcom,dac-preset-short-cable;
++	status = "okay";
++};*/
++
++&mdio1 {
++	status = "okay";
++
++	pinctrl-0 = <&mdio1_pins>;
++	pinctrl-names = "default";
++	reset-gpios = <&tlmm 39 GPIO_ACTIVE_LOW>;
++
++	// QCA8337 Phy0 -> LAN3
++	qca8337_0: ethernet-phy@0 {
++		reg = <0>;
++	};
++
++	// QCA8337 Phy1 -> LAN2
++	qca8337_1: ethernet-phy@1 {
++		reg = <1>;
++	};
++
++	// QCA8337 Phy2 -> LAN1
++	qca8337_2: ethernet-phy@2 {
++		reg = <2>;
++	};
++
++	// QCA8337 Phy3 -> 
++	qca8337_3: ethernet-phy@3 {
++		reg = <3>;
++	};
++
++	// QCA8337 Phy4 -> WAN
++	qca8337_4: ethernet-phy@4 {
++		reg = <4>;
++	};
++
++	// QCA8337 switch
++	switch1: ethernet-switch@11 {
++		compatible = "qca,qca8337";
++		reg = <0x11>;
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@1 {
++				reg = <1>;
++				label = "lan3";
++				phy-handle = <&qca8337_0>;
++			};
++
++			port@2 {
++				reg = <2>;
++				label = "lan2";
++				phy-handle = <&qca8337_1>;
++			};
++
++			port@3 {
++				reg = <3>;
++				label = "lan1";
++				phy-handle = <&qca8337_2>;
++			};
++
++			/*port@4 {
++				reg = <4>;
++				//label = "wan";
++				phy-handle = <&qca8337_3>;
++			};
++
++			port@5 {
++				reg = <5>;
++				phy-handle = <&qca8337_4>;
++				phy-mode = "gmii";
++				ethernet = <&gmac0>;
++			};*/
++
++			port@6 {
++				reg = <6>;
++				label = "cpu";
++				phy-mode = "sgmii";
++				ethernet = <&gmac1>;
++				qca,sgmii-enable-pll;
++
++				fixed-link {
++					speed = <1000>;
++					full-duplex;
++				};
++			};
++		};
++	};
++};
++
++&usbphy0 {
++	status = "okay";
++};
++
++&usb {
++	dr_mode = "host";
++	maximum-speed = "high-speed";
++	phys = <&usbphy0>;
++	phy-names = "usb2-phy";
++	qcom,select-utmi-as-pipe-clk;
++	status = "okay";
++};
++
++&q6v5_wcss {
++	//compatible = "qcom,ipq5018-q6-mpd";
++	//reg = <0x0cd00000 0x4040>;
++
++	//clocks = <&gcc GCC_XO_CLK>,
++	//	 <&gcc GCC_SLEEP_CLK_SRC>,
++	//	 <&gcc GCC_SYS_NOC_WCSS_AHB_CLK>;
++	///delete-property/ clock-names;
++
++	/* The QCN6102 radio should map to UPD ID 2. Without       */
++	/* bootargs, the firmware will expect it to be on UPD ID 3 */
++	boot-args = <
++		/*       type:	*/	0x2	/* PCIE0	*/
++		/*     length:	*/	4
++		/*     UPD ID:	*/	2
++		/* reset GPIO:	*/	15
++		/*   reserved:	*/	0 0>;
++
++	/*glink-edge {
++		qrtr_requests {
++			qcom,glink-channels = "IPCRTR";
++		};
++	};*/
++};
++
++
++&wifi {
++	// IPQ5018
++	status = "okay";
++
++	qcom,rproc = <&q6v5_wcss>;
++	qcom,ath11k-calibration-variant = "JDC-RE-CS-03";
++	qcom,ath11k-fw-memory-mode = <1>;
++};
++
++&wifi1 {
++	// QCN6102 5G
++	status = "okay";
++
++	qcom,rproc = <&q6v5_wcss>;
++	qcom,ath11k-calibration-variant = "JDC-RE-CS-03";
++	qcom,ath11k-fw-memory-mode = <1>;
++	memory-region = <&q6_region_qcn6122_1>, <&q6_region_ipq5018>, <&m3_dump_qcn6122_1>;
++	memory-region-names = "q6-region", "m3-region", "m3-dump";
++};
+diff --git a/target/linux/qualcommax/image/ipq50xx.mk b/target/linux/qualcommax/image/ipq50xx.mk
+index 1f4fb5b..af1c69d 100644
+--- a/target/linux/qualcommax/image/ipq50xx.mk
++++ b/target/linux/qualcommax/image/ipq50xx.mk
+@@ -550,6 +550,23 @@ define Device/iodata_wn-dax3000gr
+ endef
+ TARGET_DEVICES += iodata_wn-dax3000gr
+ 
++define Device/jdcloud_re-cs-03
++	$(call Device/FitImage)
++	IMAGES := factory.bin
++	IMAGE_SIZE := 67584k
++	IMAGE/factory.bin := append-kernel | check-size 6144k | pad-to 6144k | \
++		append-rootfs | append-metadata | check-size
++	SOC := ipq5018
++	BLOCKSIZE := 64k
++	KERNEL_SIZE :=6144k
++	DEVICE_VENDOR := JDCloud
++	DEVICE_MODEL := AX3000
++	DEVICE_DTS_CONFIG := config@mp03.5-c2
++	DEVICE_PACKAGES := ath11k-firmware-ipq5018-qcn6122 \
++		ipq-wifi-jdcloud_re-cs-03
++endef
++TARGET_DEVICES += jdcloud_re-cs-03
++
+ define Device/linksys_ipq50xx_mx_base
+ 	$(call Device/FitImageLzma)
+ 	DEVICE_VENDOR := Linksys
+diff --git a/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network b/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
+index 013d0c7..2363755 100644
+--- a/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
++++ b/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
+@@ -44,6 +44,7 @@ ipq50xx_setup_interfaces()
+ 	linksys,mx5500|\
+ 	linksys,spnmx56|\
+ 	mercusys,mr80x-v2|\
++	jdcloud,re-cs-03|\
+ 	xiaomi,ax6000)
+ 		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3" "wan"
+ 		;;
+diff --git a/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata b/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
+index b37baba..4325f14 100644
+--- a/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
++++ b/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
+@@ -64,6 +64,9 @@ case "$FIRMWARE" in
+ 		ath11k_patch_mac $(macaddr_add $(mtd_get_mac_binary "0:art" 0x6) 2) 0
+ 		ath11k_set_macflag
+ 		;;
++	jdcloud,re-cs-03)
++		caldata_extract_mmc "0:ART" 0x1000 0x20000
++		;;
+ 	h3c,magic-bx54-eu|\
+ 	h3c,magic-nx30|\
+ 	h3c,magic-nx54|\
+@@ -216,6 +219,10 @@ case "$FIRMWARE" in
+ 		ath11k_remove_regdomain
+ 		ath11k_set_macflag
+ 		;;
++	jdcloud,re-cs-03)
++		caldata_extract_mmc "0:ART" 0x26800 0x20000
++		#caldata_extract_mmc "0:ART" 0x4c000 0x20000
++		;;
+ 	linksys,mr2000|\
+ 	linksys,mx2000)
+ 		caldata_extract "0:art" 0x26800 0x20000
