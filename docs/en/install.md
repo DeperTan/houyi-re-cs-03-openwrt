@@ -5,7 +5,7 @@
 ## 1. Prerequisites
 
 1. **Check the model.** Verify the label reads **`RE-CS-03`** and the device uses the stock eMMC partition layout. The original record started from `JDCOS-4.5.3.r4532`. The NSS web installation was retested with compatible U-Boot already installed. Verify other models and layouts separately.
-2. **Download firmware**: Grab the `r0-06b821c3` NSS factory image and verify its SHA-256 per [Firmware Selection](../../firmware/README_en.md). Keep the `25.12.6` baseline image handy as a fallback.
+2. **Download the firmware.** Get `re-cs-03-nss-factory.bin` and verify its SHA-256 using the [image guide](../../firmware/README_en.md). The [older recovery image](../../firmware/README_en.md#2-older-recovery-image) is available if needed.
 3. **Back up everything**: Follow the [Backup Guide](recovery.md#pre-install-backup) to save your stock partitions and data to your PC. Use a direct Ethernet cable and stable power; unplug all other cables from the router.
 
 ## 2. Enter U-Boot Web Recovery

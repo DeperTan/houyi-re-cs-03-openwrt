@@ -2,34 +2,36 @@
 
 [中文](README.md)
 
-| File | Flash Method | Notes & Validation |
-| --- | --- | --- |
-| `openwrt-qualcommax-ipq50xx-jdcloud_re-cs-03-nss-apps-squashfs-factory.bin` | U-Boot `Firmware update` page | **Main NSS build**. Verified for web flash, eMMC read/write, cold boot, and [5 GHz wireless NSS offload](../docs/en/validation.md). |
-| `houyi-25.12.6-baseline-factory.bin` | U-Boot `Firmware update` page | **Fallback image** (Linux `6.12.112`). Verified for web flash, boot, and LAN access. |
+## 1. Installation image
 
-Find the prebuilt images and `SHA256SUMS` under [the project’s Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases). If you [build from source](../docs/en/build.md), use the images and checksums from `out/`. Configs, feeds, manifests, and checksums for the verified image are archived in [`r0-06b821c3/`](r0-06b821c3/).
+Download `re-cs-03-nss-factory.bin` and its `.sha256` file from [Project Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases). The build is `r0-06b821c3` with Linux `6.18.66`. Verify the download and flash through the compatible U-Boot `Firmware update` page. [Hardware validation](../docs/en/validation.md)
 
-## Verified Checksums
+| Size (bytes) | SHA-256 |
+| ---: | --- |
+| 62,108,460 | `7ed7ab244f778242c0d596c624cbd36cf11bc5d42fe2d5e5e6af5c0b79a35036` |
 
-| Image | Size (bytes) | SHA-256 |
+If you [build from source](../docs/en/build.md), use the image and checksum in `out/`. Build records for the verified image are in [`r0-06b821c3/`](r0-06b821c3/).
+
+## 2. Older recovery image
+
+**Nwrt R25.6** (Linux `5.4.250`, QSDK) is available for recovery. The upstream release targets the Nezha RE-OS-03U. We flashed this exact file on a Houyi RE-CS-03 through the U-Boot `25.02.06` web interface and verified boot, LAN management, and a software reboot. [Upstream release](https://github.com/cbywyz/jdcloud-nezha-ax3000-rescue/releases/tag/v1.0-firmware)
+
+| Upstream file | Size (bytes) | SHA-256 |
 | --- | ---: | --- |
-| NSS factory `r0-06b821c3` | 62,108,460 | `7ed7ab244f778242c0d596c624cbd36cf11bc5d42fe2d5e5e6af5c0b79a35036` |
-| `houyi-25.12.6-baseline-factory.bin` | 15,108,314 | `5befec5b4e9398d4c5464e6180303cf821713ab6ae5cad5ecb058b55b0022b6f` |
+| [`nwrt-qsdk.bin`](https://github.com/cbywyz/jdcloud-nezha-ax3000-rescue/releases/download/v1.0-firmware/nwrt-qsdk.bin) | 52,444,982 | `43b6a8065cc1a12e88a52e0693e8ad6b08ff4abc8283bcc8629e146fefa6c99a` |
 
-## Verifying Downloads
+## 3. Verify downloads
 
-**Windows (PowerShell):**
+In PowerShell, compare the output with the SHA-256 listed for your file.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\firmware-file.bin
+Get-FileHash -Algorithm SHA256 -LiteralPath .\re-cs-03-nss-factory.bin
 ```
 
-**Linux:**
+On Linux, run this from the directory containing the installation image and checksum. For the older recovery image, use `sha256sum ./nwrt-qsdk.bin` and compare with the table above.
 
 ```sh
-sha256sum ./firmware-file.bin
-# Optional: verify the NSS factory image layout
-bash scripts/verify-factory.sh ./firmware-file.bin
+sha256sum -c re-cs-03-nss-factory.bin.sha256
 ```
 
-> **Note:** Always verify the SHA-256 hash and model before flashing. The build currently produces `factory.bin` images only (for U-Boot).
+Confirm the model and checksum, then follow the [installation guide](../docs/en/install.md) or [recovery guide](../docs/en/recovery.md).

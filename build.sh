@@ -194,7 +194,7 @@ staging_dir/host/bin/unsquashfs4 -cat -o $((6 * 1024 * 1024)) \
     "${images[0]}" etc/apk/keys/public-key.pem | cmp - "$signing_dir/public-key.pem"
 
 out=${HOUYI_OUTPUT:-"$recipe/out"}
-name=openwrt-qualcommax-ipq50xx-jdcloud_re-cs-03-nss-apps-squashfs-factory.bin
+name=re-cs-03-nss-factory.bin
 mkdir -p -- "$out"
 cp -- "${images[0]}" "$out/$name"
 cp -- "${manifests[0]}" "$out/$name.manifest"

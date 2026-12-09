@@ -2,31 +2,26 @@
 
 [中文](README.md) | [English](README_en.md)
 
-OpenWrt NSS firmware and build scripts for the JDCloud Houyi AX3000 (model `RE-CS-03` on the bottom label).
+OpenWrt NSS firmware and build scripts for the JDCloud Houyi AX3000 (**RE-CS-03**) with its stock eMMC partition layout. The image includes LuCI and board support for wired or wireless WAN, a separate LAN, and eMMC storage.
 
-Includes LuCI for configuring wired or 5 GHz wireless WAN, a separate downstream LAN, and eMMC storage. The test unit passed cold power cycles and eMMC persistence checks. Bidirectional NSS/ECM offload over 5 GHz at 160 MHz reached about 806 Mbps down and 586 Mbps up.
+## 1. Download
 
-## Images
+Use `re-cs-03-nss-factory.bin` for installation. The build is **`r0-06b821c3`** with Linux `6.18.66`. Download its `.sha256` file and follow the [verification steps](firmware/README_en.md). [Project Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases)
 
-| Image | Kernel | Status |
-| --- | --- | --- |
-| `r0-06b821c3` (NSS) | Linux `6.18.66` | Main build. Tested on hardware: U-Boot web flash, eMMC read/write, soft reboot, cold boot, and bidirectional NSS offload over 5 GHz 160 MHz wireless WAN. |
-| OpenWrt `25.12.6` Baseline | Linux `6.12.112` | Non-NSS baseline. Verified to flash via U-Boot and boot cleanly. Keep a copy around as a fallback/recovery image. |
+## 2. Install
 
-Full test conditions, throughput numbers, and untested items are in [Hardware Validation](docs/en/validation.md).
+1. Confirm the model and partition layout. Back up the boot partitions, ART, and data using the [backup guide](docs/en/recovery.md#pre-install-backup).
+2. If you have compatible U-Boot, follow the [web installation steps](docs/en/install.md#3-flash-via-u-boot-web-ui). On stock firmware with a supported root maintenance shell, [install U-Boot first](docs/en/install.md#6-flash-u-boot-from-a-maintenance-shell).
+3. After rebooting, reconnect to LAN, restore DHCP on the PC, and check the running version in LuCI.
 
-## Getting Started
+## 3. Configure and verify
 
-Before touching anything, make sure your device label says **RE-CS-03** and it still has the stock eMMC partition layout.
+Follow [First-Time Setup](docs/en/configure.md) to configure the uplink and eMMC, then enable NSS. Hardware checks covered web installation, software reboot, cold boot, and bidirectional wireless NSS/ECM offload. Follow the [validation guide](docs/en/validation.md) to test your own setup.
 
-1. Grab the `factory.bin` and the baseline fallback image from [Firmware Selection](firmware/README_en.md) and check their SHA-256 hashes.
-2. Back up your stock partitions and `ART` to your PC first—see [Backup & Recovery](docs/en/recovery.md#pre-install-backup) (`ART` is unique per device, don't lose it).
-3. If you already have compatible U-Boot installed, follow the [web installation steps](docs/en/install.md#3-flash-via-u-boot-web-ui). On stock firmware with a supported root maintenance shell, [install U-Boot first](docs/en/install.md#6-flash-u-boot-from-a-maintenance-shell).
-4. Once LuCI is up, follow [First-Time Setup](docs/en/configure.md) to configure WAN, mount eMMC, and turn on NSS (it's off by default on first boot to make troubleshooting easier).
-5. For upgrades or unbricking, see [Backup, Recovery & Upgrades](docs/en/recovery.md).
+## 4. Recover or upgrade
 
-## Building from Source
+If the system is unreachable, follow the [recovery guide](docs/en/recovery.md) to reinstall through compatible U-Boot. The [image guide](firmware/README_en.md#2-older-recovery-image) also lists the tested Nwrt R25.6 recovery image and its checksum.
 
-Check out the [Build Guide](docs/en/build.md) if you want to customize or rebuild it yourself.
+## 5. Build from source
 
-All upstream commits are pinned in the build script. The board patch sets up QCA8337 CPU port 6, the 6 MiB FIT layout, and device support, and each build saves its `.config`, feeds, package manifest, and checksums. Upstream credits and licensing are in [Sources & Licensing](docs/en/sources.md).
+Start with the [build guide](docs/en/build.md). The script pins upstream commits and exports the image, build configuration, package manifest, and checksum. [Upstream sources and licensing](docs/en/sources.md)

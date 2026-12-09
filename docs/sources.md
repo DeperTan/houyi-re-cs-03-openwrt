@@ -26,6 +26,7 @@
 
 * 本仓库的构建脚本与 OpenWrt 派生补丁采用 [**GPL-2.0-only**](../LICENSE) 协议，各上游组件保留其原有协议。
 * 公开分发二进制固件时，请一并提供对应的源码、补丁与构建配置，并遵守 NSS 与 ath11k 固件及板数据的分发条款。
+* Qualcomm NSS 固件按该版本的上游许可提供。再分发须保留其版权声明、许可条件和免责条款。[Qualcomm NSS 固件许可](https://github.com/qosmio/qca-sdk-nss-fw/blob/v2025.05.01/LICENSE.md)
 * 本仓库不镜像 `uboot.mbn`，请直接通过上游固定链接获取。
 
 参考：[OpenWrt COPYING](https://github.com/openwrt/openwrt/blob/main/COPYING) · [U-Boot Licensing](https://github.com/u-boot/u-boot/blob/master/Licenses/README)

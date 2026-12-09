@@ -44,4 +44,4 @@ uci set 'firewall.@defaults[0].flow_offloading_hw=0'
 uci commit firewall
 ```
 
-在「系统 → 重启」执行一次正常重启。重启后确认网络和挂载点正常，再按[实机验收指南](validation.md)检查流量是否成功走入 ECM 加速。如果刷的是无 NSS 的基线镜像，跳过本节即可。
+在「系统 → 重启」执行一次正常重启。重启后确认网络和挂载点正常，再按[验收指南](validation.md)检查流量是否进入 ECM 加速。

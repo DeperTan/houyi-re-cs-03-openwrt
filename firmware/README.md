@@ -2,34 +2,36 @@
 
 [English](README_en.md)
 
-| 文件名 | 刷入方式 | 说明与验证状态 |
-| --- | --- | --- |
-| `openwrt-qualcommax-ipq50xx-jdcloud_re-cs-03-nss-apps-squashfs-factory.bin` | U-Boot `Firmware update` 页面 | **主力 NSS 固件**。已完成网页刷机、eMMC 读写、断电冷启动及 [5 GHz 无线 NSS 加速测试](../docs/validation.md)。 |
-| `houyi-25.12.6-baseline-factory.bin` | U-Boot `Firmware update` 页面 | **稳定回退镜像**（Linux `6.12.112`）。已验证网页刷机、启动及 LAN 后台管理正常。 |
+## 1. 安装镜像
 
-预编译固件与 `SHA256SUMS` 可从[项目 Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases)获取。[自行编译](../docs/build.md)时从 `out/` 取用镜像和当次生成的校验文件。已验证成品的配置、feeds、包清单和校验值归档在 [`r0-06b821c3/`](r0-06b821c3/)。
+从 [项目 Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases) 下载 `re-cs-03-nss-factory.bin` 和同名 `.sha256`。版本为 `r0-06b821c3`，内核为 Linux `6.18.66`。校验后从兼容 U-Boot 的 `Firmware update` 页面刷入。[实机验收](../docs/validation.md)
 
-## 固定成品校验值
+| 文件大小（字节） | SHA-256 |
+| ---: | --- |
+| 62,108,460 | `7ed7ab244f778242c0d596c624cbd36cf11bc5d42fe2d5e5e6af5c0b79a35036` |
 
-| 镜像 | 文件大小（字节） | SHA-256 |
+[自行编译](../docs/build.md)时从 `out/` 取用镜像及当次生成的校验文件。已验证成品的构建记录见 [`r0-06b821c3/`](r0-06b821c3/)。
+
+## 2. 旧版恢复镜像
+
+**Nwrt R25.6**（Linux `5.4.250`，QSDK）可用于恢复。原发布面向哪吒 RE-OS-03U。后羿 RE-CS-03 样机使用 U-Boot `25.02.06` 从网页刷入了下列确切文件，并验证了启动、LAN 管理和普通重启。[原发布](https://github.com/cbywyz/jdcloud-nezha-ax3000-rescue/releases/tag/v1.0-firmware)
+
+| 上游文件 | 文件大小（字节） | SHA-256 |
 | --- | ---: | --- |
-| NSS factory `r0-06b821c3` | 62,108,460 | `7ed7ab244f778242c0d596c624cbd36cf11bc5d42fe2d5e5e6af5c0b79a35036` |
-| `houyi-25.12.6-baseline-factory.bin` | 15,108,314 | `5befec5b4e9398d4c5464e6180303cf821713ab6ae5cad5ecb058b55b0022b6f` |
+| [`nwrt-qsdk.bin`](https://github.com/cbywyz/jdcloud-nezha-ax3000-rescue/releases/download/v1.0-firmware/nwrt-qsdk.bin) | 52,444,982 | `43b6a8065cc1a12e88a52e0693e8ad6b08ff4abc8283bcc8629e146fefa6c99a` |
 
-## 校验命令
+## 3. 校验文件
 
-**Windows (PowerShell)：**
+Windows PowerShell 中运行以下命令，与对应文件的表中校验值比较。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\固件文件名.bin
+Get-FileHash -Algorithm SHA256 -LiteralPath .\re-cs-03-nss-factory.bin
 ```
 
-**Linux：**
+Linux 中把主镜像和校验文件放在同一目录，运行以下命令。校验旧版恢复镜像可用 `sha256sum ./nwrt-qsdk.bin`。
 
 ```sh
-sha256sum ./固件文件名.bin
-# 额外检查 NSS factory 镜像的分区与布局是否完整
-bash scripts/verify-factory.sh ./固件文件名.bin
+sha256sum -c re-cs-03-nss-factory.bin.sha256
 ```
 
-> **注意**：上传刷机前请务必核对 SHA-256 和设备型号。目前构建流程只输出 `factory.bin`（适用于 U-Boot 刷机）。
+核对设备型号和校验值后，按[安装指南](../docs/install.md)或[恢复指南](../docs/recovery.md)操作。

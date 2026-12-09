@@ -10,7 +10,7 @@
 | **LAN 与 LuCI** | 刷机后及断电冷启动后，电脑均正常获取 LAN IP，LuCI 登录页可达。 |
 | **正常重启** | 从系统发起重启后版本一致，5 GHz 无线 WAN 自动重连至 160 MHz，eMMC 两个挂载点自动恢复。 |
 | **eMMC 稳定性** | 断电冷启动后，`p23` 自动挂载至 `/overlay`，`p26` 自动挂载至 `/srv/houyi-data`；断电前写入的测试文件读回 SHA-256 一致。 |
-| **5 GHz 无线 WAN + NSS** | 冷启动后自动协商 **160 MHz**。LAN 口电脑经后羿 IPv4 NAT 连接上级测速机，单流传输 512 MiB，实测约 **806 Mbps 下行 / 586 Mbps 上行**。双向均命中 `nss_v4.ported.accel_mode=2`，QCN6122 收发卸载计数随流量同步增长。 |
+| **5 GHz 无线 WAN 与 NSS** | 冷启动后恢复 160 MHz 无线上联。有线 LAN 经无线 WAN 的 IPv4 NAT 双向测试中，ECM 连接均显示 `nss_v4.ported.accel_mode=2`，QCN6122 收发卸载计数随流量增长。 |
 | **待补测项** | 从原厂系统独立重走完整安装、空白可写层首次启动、`sysupgrade` 升级、有线 WAN 单独转发与下游 Wi-Fi 客户端性能。 |
 
 ## 自检验收清单

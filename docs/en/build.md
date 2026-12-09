@@ -31,7 +31,7 @@ BUILD_JOBS=8 bash ./build.sh "$HOME/houyi-openwrt-work" build
 
 ```sh
 cd out
-sha256sum -c *.sha256
+sha256sum -c re-cs-03-nss-factory.bin.sha256
 ```
 
 The `out/` directory also includes `*.config.buildinfo`, `*.feeds.buildinfo`, `*.version.buildinfo`, and `*.manifest`. Exact binary hashes will differ across independent builds due to toolchain and signing key differences. Always read the [Installation Guide](install.md) and keep a fallback image ready before flashing.

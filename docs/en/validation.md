@@ -10,7 +10,7 @@ Tested on a Houyi RE-CS-03 running U-Boot `25.02.06`, flashed via web recovery w
 | **LAN & LuCI** | The PC obtained a LAN lease and reached the LuCI login page after both web flash and cold power-cycle. |
 | **Soft reboot** | Version preserved; 5 GHz wireless WAN reconnected at 160 MHz; both eMMC mounts recovered automatically. |
 | **eMMC persistence** | After cold power-cycle, `p23` auto-mounted to `/overlay` and `p26` to `/srv/houyi-data`. Pre-power-off test file read back with matching SHA-256. |
-| **5 GHz Wireless WAN + NSS** | Auto-negotiated **160 MHz** after cold boot. A TCP stream of 512 MiB in each direction between a wired LAN client and an upstream server via IPv4 NAT achieved **~806 Mbps down / 586 Mbps up**. Both directions showed `nss_v4.ported.accel_mode=2`, with QCN6122 TX/RX offload counters incrementing. |
+| **5 GHz wireless WAN and NSS** | The wireless uplink recovered at 160 MHz after cold boot. In both directions, the wired LAN to wireless WAN IPv4 NAT flows showed `nss_v4.ported.accel_mode=2` and the QCN6122 offload counters increased with traffic. |
 | **Pending** | Full installation retest from stock firmware, first boot with an empty overlay, `sysupgrade`, standalone wired WAN forwarding, and downstream Wi-Fi client performance. |
 
 ## Basic Checklist

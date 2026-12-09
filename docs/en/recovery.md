@@ -27,7 +27,7 @@ If you are already on OpenWrt, also export your config via **System → Backup /
 
 1. **Rule out LAN issues**: Make sure flashing finished, switch your PC back to DHCP, and test each LAN port. Try static `192.168.1.2/24` (no gateway) to reach `192.168.1.1` or your previous custom LAN IP.
 2. **Enter U-Boot**: Unplug other cables, connect your PC to **WAN** with static IP `192.168.1.2/24` (no gateway). Power off, hold **JOY**, power on, release after blinking stops, and open `http://192.168.1.1/` (`uboot2.0 version:25.02.06`).
-3. **Flash a known-good image.** Upload a verified [fallback image](../../firmware/README_en.md), such as the `25.12.6` baseline, once. After reboot, return to LAN with DHCP, check LuCI and the running version, and verify the actual mounts with `mount`. Data partitions were preserved in our hardware validation. Keep an off-device backup for your own restore.
+3. **Reinstall or recover.** Reinstall the verified `re-cs-03-nss-factory.bin` or use the [tested Nwrt recovery image](../../firmware/README_en.md#2-older-recovery-image) when needed. Upload once and wait for the reboot. Return to LAN with DHCP, confirm management access, and check the running version and mounts.
 4. **U-Boot unreachable**: Check power, Ethernet cable, WAN port, PC IP, and the JOY button. If both boot slots or GPT are corrupted, low-level recovery with **your own device's backup** is required (**never** flash another unit's `ART` partition).
 
 > **Note:** `UPDATE IN PROGRESS` only means the upload succeeded. Flashing is only confirmed once the router boots, LAN management works, and the reported version matches.

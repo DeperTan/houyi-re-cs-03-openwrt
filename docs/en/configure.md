@@ -44,4 +44,4 @@ uci set 'firewall.@defaults[0].flow_offloading_hw=0'
 uci commit firewall
 ```
 
-Reboot via **System → Reboot**. After rebooting, verify your uplink and mounts, then follow [Hardware Validation](validation.md) to confirm traffic is hitting ECM offload. Skip this section if you are running the non-NSS baseline image.
+Reboot via **System → Reboot**. After rebooting, verify your uplink and mounts, then follow the [validation guide](validation.md) to check ECM offload.
