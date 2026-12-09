@@ -22,9 +22,9 @@ bash ./build.sh "$HOME/houyi-openwrt-work" prepare
 BUILD_JOBS=8 bash ./build.sh "$HOME/houyi-openwrt-work" build
 ```
 
-`prepare` 拉取固定 OpenWrt 提交、校验上游板卡数据、应用本项目补丁和检查目标 Kconfig。`build` 再编译并检查 FIT、SquashFS、镜像大小、软件包清单、APK 验证公钥及 Mihomo 校验。生成结果在 `out/`。从空目录重新验证时，给同一命令传一个新的目录。依赖从公开来源下载并由 OpenWrt 配方核验原始哈希。
+`prepare` 拉取固定 OpenWrt 提交、校验上游板卡数据、应用本项目补丁并检查目标 Kconfig。`build` 再编译，检查 FIT、SquashFS、镜像大小、软件包清单、APK 验证公钥和随镜像提供的二进制依赖。生成结果在 `out/`。从空目录重新验证时，给同一命令传一个新的目录。依赖从公开来源下载并由 OpenWrt 配方核验原始哈希。
 
-本地评审版已通过空 Linux 目录的 `prepare`，并核对生成的板级文件与实机版一致。此仓库整理后的完整 `build` 尚待重跑。现有实机成品来自此前的同版本构建，首次菜单默认值是在此次整理中沿用的后续配置。
+当前配方已通过空 Linux 目录的 `prepare`，生成的板级文件与实机版一致。此目录的完整编译尚待复测。预编译成品及其独立验收状态见[镜像说明](../firmware/README.md)。
 
 ## 3. 取用镜像
 

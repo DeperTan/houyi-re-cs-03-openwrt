@@ -5,11 +5,10 @@
 | OpenWrt NSS 平台源码 | [kuncy7/openwrt-nss-edma @ 06b821c3](https://github.com/kuncy7/openwrt-nss-edma/tree/06b821c32e235d921ccea387c2032f7aea570591) |
 | RE-CS-03 板级适配和板数据 | [pmyy-wt/jdc_re-cs-03 @ 37753b78](https://github.com/pmyy-wt/jdc_re-cs-03/tree/37753b786ba019e52815557971160b54b97e8f0b) |
 | NSS 驱动、ECM 和固件配方 | [kuncy7/nss-packages @ d52b55b9](https://github.com/kuncy7/nss-packages/tree/d52b55b982b8e1b61e7764aeb77faaf594ae4857) |
-| Tailscale、Samba、MWAN3 的包配方 | [openwrt/packages @ e33b91d7](https://github.com/openwrt/packages/tree/e33b91d7d0e47d646b9eabe930bfbfd885ba88ec) |
+| OpenWrt 软件包 feed | [openwrt/packages @ e33b91d7](https://github.com/openwrt/packages/tree/e33b91d7d0e47d646b9eabe930bfbfd885ba88ec) |
 | LuCI | [openwrt/luci @ c6f2c57f](https://github.com/openwrt/luci/tree/c6f2c57fa2fb3e92418f4b531c874040f431e49a) |
-| OpenClash | [vernesong/OpenClash @ e553e82e](https://github.com/vernesong/OpenClash/tree/e553e82e01c697aefbe1555261a503f425e00ccd) |
-| Mihomo | [MetaCubeX/mihomo v1.19.34](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.34) |
-| LuCI 主题及设置 | [Kucat @ 9a6d6edd](https://github.com/sirpdboy/luci-theme-kucat/tree/9a6d6edda6a50355adc6d5f50450acb3c92c332e) · [Kucat 设置 @ e51de5e4](https://github.com/sirpdboy/luci-app-kucat-config/tree/e51de5e4f9c98c234777c26948ff454a2ae3dc99) |
+
+成品中各附加软件包的版本见对应 manifest，源码提交和二进制依赖校验在[构建脚本](../build.sh)及所引用的包配方中。
 
 板级补丁以 pmyy 的适配为基础。此仓库调整 QCA8337 CPU 口为 6，保留真实 LAN 1/2/3 和独立 WAN，设置 6 MiB FIT 区及 factory 布局，并保留驱动的地区限制。两份上游板数据在编译时从匹配 SHA-256 的上游提交取用。机内 ART 的校准数据由设备驱动读取。 [板级补丁](../patches/0001-re-cs-03-board.patch)
 
