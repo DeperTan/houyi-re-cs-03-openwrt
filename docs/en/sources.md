@@ -22,6 +22,15 @@ Package versions are listed in the build `.manifest`; source commits and binary 
 
 Two upstream board-data files are fetched at build time from the pinned commit with SHA-256 verification. Device-specific wireless calibration is read from the router's `ART` partition by the driver.
 
+## Community Method & Credits
+
+The no-disassembly root entry (the `set_port_forward` `src-dport` injection) was previously discovered by the community for other JDCloud devices (Arthur/BE6500 and friends), and it has public records on the RE-CS-03 as well:
+
+* [Enshan tid=8491313](https://www.right.com.cn/forum/thread-8491313-1-1.html) (mafangtian): injection verified on r4532, used to stop PCDN and block cloud links;
+* [Enshan tid=8492359](https://www.right.com.cn/forum/thread-8492359-1-1.html) ("miner"): a public tutorial that flashes U-Boot after enabling Telnet without disassembly.
+
+On top of these, this project adds: verified injectability of `4.5.3.r4532` (both slots) and `4.5.3.r4546`, byte-verified backup and write procedures, the setup-wizard recovery method, and open-source helper scripts.
+
 ## Licensing & Redistribution
 
 * Build recipes and OpenWrt-derived patches in this repo are licensed under [**GPL-2.0-only**](../../LICENSE). Upstream components retain their respective licenses.

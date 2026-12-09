@@ -31,6 +31,14 @@ NSS starts disabled by default on a fresh install: once LAN and internet work, e
 
 > Devices that already run a compatible U-Boot can skip steps 1–3 and start at step 4. If any checksum check fails, stop and follow the [recovery guide](docs/en/recovery.md).
 
+**How this route compares** — the injection entry itself is a community-known method (sources in [Upstream Sources & Credits](docs/en/sources.md#community-method--credits)); this project's contribution is packaging it into a hardware-verified, end-to-end documented flow:
+
+| Route | Disassembly | Partition table | Notes |
+| --- | :---: | --- | --- |
+| TTL serial (pmyy-wt / GWRT / Nwrt docs) | required | stock or big-partition | needs a screwdriver, TTL cable, and a serial terminal |
+| Telnet + big-partition reflash (Enshan tid=8428102 etc.) | not required | GPT repartitioned (256 MiB rootfs) | needs matching big-partition firmware; incompatible with this image |
+| **This project: Telnet + stock partitions** | **not required** | **stock GPT kept** | checksum-verified backup and writes, helper scripts, setup-wizard recovery, bilingual docs |
+
 ## 3. Configure and verify
 
 Follow [First-Time Setup](docs/en/configure.md) to configure the uplink and eMMC, then enable NSS. Hardware checks covered web installation, software reboot, cold boot, and bidirectional wireless NSS/ECM offload. Follow the [validation guide](docs/en/validation.md) to test your own setup.
