@@ -1,0 +1,31 @@
+# Upstream Sources, Patches & Licensing
+
+## Pinned Upstream Repositories
+
+| Component | Pinned Source |
+| --- | --- |
+| OpenWrt NSS platform | [kuncy7/openwrt-nss-edma @ 06b821c3](https://github.com/kuncy7/openwrt-nss-edma/tree/06b821c32e235d921ccea387c2032f7aea570591) |
+| RE-CS-03 board support & board data | [pmyy-wt/jdc_re-cs-03 @ 37753b78](https://github.com/pmyy-wt/jdc_re-cs-03/tree/37753b786ba019e52815557971160b54b97e8f0b) |
+| NSS drivers, ECM & firmware recipes | [kuncy7/nss-packages @ d52b55b9](https://github.com/kuncy7/nss-packages/tree/d52b55b982b8e1b61e7764aeb77faaf594ae4857) |
+| OpenWrt Packages feed | [openwrt/packages @ e33b91d7](https://github.com/openwrt/packages/tree/e33b91d7d0e47d646b9eabe930bfbfd885ba88ec) |
+| LuCI | [openwrt/luci @ c6f2c57f](https://github.com/openwrt/luci/tree/c6f2c57fa2fb3e92418f4b531c874040f431e49a) |
+
+Package versions are listed in the build `.manifest`; source commits and binary dependency hashes are defined in [`build.sh`](../../build.sh).
+
+## Board Patch
+
+[`patches/0001-re-cs-03-board.patch`](../../patches/0001-re-cs-03-board.patch) builds on pmyy's port:
+
+* Sets QCA8337 switch CPU port to `6`, preserving physical LAN 1/2/3 and a dedicated WAN port.
+* Defines the 6 MiB FIT partition and `factory` image layout.
+* Preserves wireless regulatory domain enforcement.
+
+Two upstream board-data files are fetched at build time from the pinned commit with SHA-256 verification. Device-specific wireless calibration is read from the router's `ART` partition by the driver.
+
+## Licensing & Redistribution
+
+* Build recipes and OpenWrt-derived patches in this repo are licensed under [**GPL-2.0-only**](../../LICENSE). Upstream components retain their respective licenses.
+* When redistributing binaries, provide matching sources, patches, and build configs, and respect the redistribution terms of NSS and ath11k firmware/board data.
+* `uboot.mbn` is not mirrored in this repository; fetch it from the pinned upstream link.
+
+References: [OpenWrt COPYING](https://github.com/openwrt/openwrt/blob/main/COPYING) · [U-Boot Licensing](https://github.com/u-boot/u-boot/blob/master/Licenses/README)

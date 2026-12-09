@@ -1,17 +1,31 @@
-# 上游、补丁与许可
+# 上游源码、补丁与开源协议
 
-| 组件 | 固定来源 |
+## 锁定的上游仓库
+
+| 组件 | 上游来源（固定 Commit） |
 | --- | --- |
 | OpenWrt NSS 平台源码 | [kuncy7/openwrt-nss-edma @ 06b821c3](https://github.com/kuncy7/openwrt-nss-edma/tree/06b821c32e235d921ccea387c2032f7aea570591) |
-| RE-CS-03 板级适配和板数据 | [pmyy-wt/jdc_re-cs-03 @ 37753b78](https://github.com/pmyy-wt/jdc_re-cs-03/tree/37753b786ba019e52815557971160b54b97e8f0b) |
-| NSS 驱动、ECM 和固件配方 | [kuncy7/nss-packages @ d52b55b9](https://github.com/kuncy7/nss-packages/tree/d52b55b982b8e1b61e7764aeb77faaf594ae4857) |
-| OpenWrt 软件包 feed | [openwrt/packages @ e33b91d7](https://github.com/openwrt/packages/tree/e33b91d7d0e47d646b9eabe930bfbfd885ba88ec) |
+| RE-CS-03 板级适配与板数据 | [pmyy-wt/jdc_re-cs-03 @ 37753b78](https://github.com/pmyy-wt/jdc_re-cs-03/tree/37753b786ba019e52815557971160b54b97e8f0b) |
+| NSS 驱动、ECM 与固件配方 | [kuncy7/nss-packages @ d52b55b9](https://github.com/kuncy7/nss-packages/tree/d52b55b982b8e1b61e7764aeb77faaf594ae4857) |
+| OpenWrt Packages Feed | [openwrt/packages @ e33b91d7](https://github.com/openwrt/packages/tree/e33b91d7d0e47d646b9eabe930bfbfd885ba88ec) |
 | LuCI | [openwrt/luci @ c6f2c57f](https://github.com/openwrt/luci/tree/c6f2c57fa2fb3e92418f4b531c874040f431e49a) |
 
-成品中各附加软件包的版本见对应 manifest，源码提交和二进制依赖校验在[构建脚本](../build.sh)及所引用的包配方中。
+附加软件包的版本清单见对应构建的 `.manifest` 文件，源码提交与二进制依赖校验见[`build.sh`](../build.sh)。
 
-板级补丁以 pmyy 的适配为基础。此仓库调整 QCA8337 CPU 口为 6，保留真实 LAN 1/2/3 和独立 WAN，设置 6 MiB FIT 区及 factory 布局，并保留驱动的地区限制。两份上游板数据在编译时从匹配 SHA-256 的上游提交取用。机内 ART 的校准数据由设备驱动读取。 [板级补丁](../patches/0001-re-cs-03-board.patch)
+## 板级补丁说明
 
-本仓库的构建配方与 OpenWrt 派生补丁使用 [GPL-2.0-only](../LICENSE)。各组件保留上游许可。成品包清单和构建信息在[镜像目录](../firmware/README.md)。
+[`patches/0001-re-cs-03-board.patch`](../patches/0001-re-cs-03-board.patch) 基于 pmyy 的适配修改，主要改动包括：
 
-公开发布二进制时，应随发行件准备对应源码、补丁及构建配置，核对 NSS 和 ath11k 固件及板数据的分发条款。原仓库中的 `uboot.mbn` 通过固定上游链接取得，当前仓库不镜像它。[OpenWrt COPYING](https://github.com/openwrt/openwrt/blob/main/COPYING) · [U-Boot Licensing](https://github.com/u-boot/u-boot/blob/master/Licenses/README)
+* 将 QCA8337 交换机 CPU 端口调整为 `6`，保留实体 LAN 1/2/3 与独立 WAN 口；
+* 定义 6 MiB FIT 分区与 `factory` 镜像布局；
+* 保留无线驱动的地区合规限制。
+
+编译时会自动从上游固定 commit 拉取两份板级数据并核对 SHA-256；无线校准数据由驱动直接从本机 `ART` 分区读取。
+
+## 开源协议与分发说明
+
+* 本仓库的构建脚本与 OpenWrt 派生补丁采用 [**GPL-2.0-only**](../LICENSE) 协议，各上游组件保留其原有协议。
+* 公开分发二进制固件时，请一并提供对应的源码、补丁与构建配置，并遵守 NSS 与 ath11k 固件及板数据的分发条款。
+* 本仓库不镜像 `uboot.mbn`，请直接通过上游固定链接获取。
+
+参考：[OpenWrt COPYING](https://github.com/openwrt/openwrt/blob/main/COPYING) · [U-Boot Licensing](https://github.com/u-boot/u-boot/blob/master/Licenses/README)
