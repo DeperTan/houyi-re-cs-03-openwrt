@@ -51,6 +51,8 @@ If the system is unreachable, follow the [recovery guide](docs/en/recovery.md) t
 
 Start with the [build guide](docs/en/build.md). The script pins upstream commits and exports the image, build configuration, package manifest, and checksum. [Upstream sources and licensing](docs/en/sources.md)
 
+DeperTan also offers the original documentation and standalone scripts under [MITNC-1.0](LICENSES/LicenseRef-MITNC-1.0.txt). OpenWrt-derived patches remain under [GPL-2.0-only](LICENSE). Firmware and third-party components keep their own licenses. See [licensing scope](docs/en/sources.md#licensing--redistribution).
+
 ## 6. Credits and support
 
 Thanks to the OpenWrt and LuCI maintainers. pmyy-wt provided the initial Houyi port and board data. kuncy7 and upstream NSS maintainers provided IPQ50xx NSS/ECM support. cbywyz archived the older recovery image. This project builds on their work with the RE-CS-03 switch CPU port adjustment and hardware validation. [Original Houyi port](https://github.com/pmyy-wt/jdc_re-cs-03) · [Upstream NSS work](https://github.com/kuncy7/openwrt-nss-edma) · [Recovery archive](https://github.com/cbywyz/jdcloud-nezha-ax3000-rescue/releases/tag/v1.0-firmware)

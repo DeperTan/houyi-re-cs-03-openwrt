@@ -34,6 +34,9 @@ On top of these, this project adds: verified injectability of `4.5.3.r4532` (bot
 ## Licensing & Redistribution
 
 * Build recipes and OpenWrt-derived patches in this repo are licensed under [**GPL-2.0-only**](../../LICENSE). Upstream components retain their respective licenses.
+* [**MITNC-1.0**](../../LICENSES/LicenseRef-MITNC-1.0.txt) is also available for two kinds of work authored by DeperTan — original prose in `README.md`, `README_en.md` and the Markdown guides under `docs/`, and independently usable original code in `build.sh` and `scripts/`.
+* MITNC-1.0 is a source-available license. Where both GPL-2.0-only and MITNC-1.0 are available, you may choose either. The exclusion of Anthropic and other parties under MITNC-1.0 applies only to that license. Existing grants remain in effect.
+* MITNC-1.0 does not cover OpenWrt-derived patches, firmware images, board data, release materials, quotations or third-party works.
 * When redistributing binaries, provide matching sources, patches, and build configs, and respect the redistribution terms of NSS and ath11k firmware/board data.
 * Qualcomm NSS firmware is provided under its upstream license. Redistribution requires preserving its copyright notice, conditions, and disclaimer. [Qualcomm NSS firmware license](https://github.com/qosmio/qca-sdk-nss-fw/blob/v2025.05.01/LICENSE.md)
 * `uboot.mbn` is not mirrored in this repository; fetch it from the pinned upstream link.
