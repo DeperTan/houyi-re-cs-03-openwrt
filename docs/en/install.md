@@ -162,7 +162,7 @@ curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http:
 ## 7. First Boot
 
 1. After the reboot, move your Ethernet cable from WAN to a **LAN** port and switch your PC back to DHCP.
-2. Confirm your PC gets a `192.168.1.x` IP, open `http://192.168.1.1/` to access LuCI, verify the firmware version, and set a root password.
+2. Open the gateway address assigned to the wired adapter in a browser. Check the version in LuCI and set an administrator password. A stock configuration migrated by r1 keeps `192.168.68.1`. A fresh configuration normally uses `192.168.1.1`. Custom setups may differ.
 3. Verify LAN access and eMMC detection, then perform one clean reboot. Proceed to [First-Time Setup](configure.md) and [Validation](validation.md).
 
 > The first LuCI login may take 1–2 minutes: the first boot loads NSS firmware and initializes services. Wait a moment and refresh the page.
@@ -170,7 +170,7 @@ curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http:
 ## 8. Troubleshooting
 
 * **Can't reach U-Boot**: Check that the cable is in the **WAN** port, your PC IP is `192.168.1.2/24` with no gateway, and the JOY button isn't stuck. Stop if the page or version doesn't match.
-* **No DHCP on LAN after flashing**: Set your PC to static `192.168.1.2/24` (no gateway) and test each LAN port. An existing `/overlay` partition might have kept your old LAN subnet.
+* **No DHCP after flashing.** Check the physical link on LAN first. If there is a link, try `192.168.68.2/24` to reach `192.168.68.1`, then `192.168.1.2/24` to reach `192.168.1.1`. Leave the gateway blank and restore DHCP afterwards. A custom subnet may still be in use. Do not clear the overlay to test this.
 * **Still unreachable**: Follow the [Recovery Guide](recovery.md) to flash a known-good image via U-Boot.
 * **Upload connection reset instantly**: This is PowerShell 7's `Invoke-WebRequest -Form` multipart being rejected by the lwIP service inside U-Boot. Use `curl` instead (see Section 6).
 * **JOY does nothing**: Enter recovery with the physical **JOY button**, not the reset pinhole; the pinhole is only a last-resort fallback. Also note the U-Boot recovery page only listens on the **WAN** port — after flashing, move the cable back to a LAN port.

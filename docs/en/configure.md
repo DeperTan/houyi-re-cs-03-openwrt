@@ -2,7 +2,7 @@
 
 ## 1. LuCI Login & LAN Subnet
 
-1. Connect your PC to a **LAN** port with DHCP enabled, open `http://192.168.1.1/`, and set an admin password under **System → Administration**.
+1. Connect your PC to a **LAN** port with DHCP enabled. Open the wired gateway address in LuCI, typically `192.168.68.1` after stock migration or `192.168.1.1` with clean defaults. Set a password under **System → Administration**.
 2. Under **Network → Interfaces → LAN**, confirm DHCP is enabled. If your upstream router also uses `192.168.1.0/24`, change the Houyi's LAN subnet (e.g., to `192.168.50.1/24`), save & apply, renew your PC's lease, and log in at the new gateway IP.
 
 ## 2. Configure Uplink (Wired or Wireless WAN)

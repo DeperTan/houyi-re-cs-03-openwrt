@@ -1,5 +1,16 @@
 # 自行编译指南
 
+## 复现 r1 发布文件
+
+在 Debian 12 上安装 squashfs-tools 4.5.1、fakeroot 和 Python 3。检出本仓库的 r1 标签，取[已发布的 r0 工厂镜像](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r0-06b821c3)作为输入，在仓库根目录用普通用户执行。
+
+```sh
+bash scripts/repack-r1.sh /path/to/r0.bin ./re-cs-03-nss-factory.bin
+sha256sum -c firmware/r1-06b821c3/re-cs-03-nss-factory.bin.sha256
+```
+
+脚本锁定 r0 的 SHA-256，重新打包 SquashFS 和尾部元数据，保留 FIT 和软件包集合。下方的完整源码构建也安装相同的迁移脚本。由于软件包默认值、签名密钥等差异，从源码构建的文件哈希可能不同。
+
 ## 1. 准备编译环境
 
 推荐使用 64 位 **Ubuntu 24.04**（或等效 Linux 发行版），使用**普通用户**操作（不要用 root）。源码、构建目录和签名目录都要放在 Linux 原生文件系统中，路径不要包含空格。首次编译建议预留至少 **60 GiB 磁盘空间**和 **16 GiB 内存**。参考 [OpenWrt 官方构建依赖](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem)。

@@ -4,15 +4,17 @@
 
 ## 1. Installation image
 
-Download `re-cs-03-nss-factory.bin` and its `.sha256` file from [Project Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases). The build is `r0-06b821c3` with Linux `6.18.66`. Verify the download and flash through the compatible U-Boot `Firmware update` page. [Hardware validation](../docs/en/validation.md)
+Download `re-cs-03-nss-factory.bin` and its `.sha256` file from [Project Releases](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3). The build is `r1-06b821c3` with Linux `6.18.66`. Verify the download and flash through the compatible U-Boot `Firmware update` page. [Hardware validation](../docs/en/validation.md)
 
 This image supports the **stock eMMC partition table only**. Do not flash it on devices repartitioned by the Enshan "big-partition U-Boot" tutorial (tid=8428102), where rootfs becomes a 256 MiB `p15`.
 
 | Size (bytes) | SHA-256 |
 | ---: | --- |
-| 62,108,460 | `7ed7ab244f778242c0d596c624cbd36cf11bc5d42fe2d5e5e6af5c0b79a35036` |
+| 62,387,180 | `1eccd3716ab95af4b416a6345a53df126510256b7d6cc365eba9a9fcef3a1930` |
 
-If you [build from source](../docs/en/build.md), use the image and checksum in `out/`. Build records for the verified image are in [`r0-06b821c3/`](r0-06b821c3/).
+If you [build from source](../docs/en/build.md), use the image and checksum in `out/`. Build records for the verified image are in [`r1-06b821c3/`](r1-06b821c3/).
+
+After flashing, try the wired DHCP gateway. Stock migration retains `192.168.68.1`. Clean defaults usually use `192.168.1.1`. [r0 archive](r0-06b821c3/)
 
 ## 2. Older recovery image
 

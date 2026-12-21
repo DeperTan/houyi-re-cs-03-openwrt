@@ -1,8 +1,25 @@
 # Hardware Validation
 
-## Test Results (2026-12-09)
+## r1-06b821c3 validation (2026-12-21)
 
-Tested on a Houyi RE-CS-03 running U-Boot `25.02.06`, flashed via web recovery with `r0-06b821c3` (Linux `6.18.66`), preserving existing config and data partitions. Exact file and checksum are listed in [Firmware Selection](../../firmware/README_en.md).
+One RE-CS-03 with the original partition layout was tested in separate stages.
+
+| Check | Observed result |
+| --- | --- |
+| Reproduction | With the same kernel, address and DSA mode, restoring the old eth1 bridge dropped the PC link on LAN1 three times and cleared IFF_UP on all three LAN interfaces. A separate wired WAN test produced a driver Link Down event with the old eth0 binding. |
+| Migration on boot | The D2 test image used a RAM overlay, a synthetic stock fixture and a substitute check for its RAM environment in place of the p22 check. The fallback did not run. LAN1 returned at 1 Gbit/s. DHCP and the LuCI login page worked at 192.168.68.1. WAN and WAN6 both used wan. Linux reported zero writes to the read-only p22 through p26. |
+| Release artifact | U-Boot 25.02.06 accepted the 62,387,180-byte r1 factory file. FIT on p18/p19 and SquashFS on p20/p21 matched the upload. Both bootloader partitions matched the original backup. |
+| Regression | The hook from the r1 image passed 24 isolated cases with the on-device UCI tools and a separate test using sanitized network, fstab and nss fixtures reconstructed from a stock backup. |
+| Cold boot | A new boot ID, 1 Gbit/s on LAN1, DHCP, LuCI and automatic p23 and p26 mounts were observed. Migration skipped the existing extroot setup. Eight configuration files matched their backups once stable. Data files were intact with additions to the system log. |
+| Wireless forwarding | The 5 GHz uplink recovered at 160 MHz. A 30 MiB transfer in each direction produced active ECM NSS IPv4 TCP connections and increasing NSS counters. This setup already had offloading enabled. Fresh installation defaults remain unchanged. |
+
+To run the isolated regression suite on r1, copy the three files from [tests](../../tests/) into a temporary directory under `/tmp` and run `sh run-on-r1.sh` there. Run only the wrapper. The suite builds a disposable chroot with simulated sysfs entries and no real block devices.
+
+The production hook only targets matching stock bindings on an active internal p22 overlay with DSA available. It skips custom topologies and extroot candidates. The DHCP gateway remains 192.168.68.1 after migration. The backup lives at `/etc/houyi-r1/network.before`. An actual first flash from an untouched stock system, other batches, individual cable tests on LAN2 and LAN3, wired WAN Internet access and sysupgrade remain unverified.
+
+## r0 test results (2026-12-09)
+
+Tested on a Houyi RE-CS-03 running U-Boot `25.02.06`, flashed via web recovery with `r0-06b821c3` (Linux `6.18.66`), preserving existing config and data partitions. Exact file and checksum are listed in [Firmware Selection](../../firmware/r0-06b821c3/redistribution/README.md).
 
 | Test | Result |
 | --- | --- |

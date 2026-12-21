@@ -63,6 +63,8 @@ sed -i -e '/^CONFIG_MAGIC_SYSRQ_SERIAL=y$/d' \
     target/linux/qualcommax/ipq50xx/config-default
 install -D -m 0755 -- "$recipe/config/firstboot-nss.sh" \
     files/etc/uci-defaults/01-houyi-nss-host-first
+install -D -m 0755 -- "$recipe/config/firstboot-network.sh" \
+    files/etc/uci-defaults/99-zz-houyi-r1-network
 install -m 0644 -- "$recipe/config/feeds.conf" feeds.conf
 while read -r _ feed url; do
     feed_dir=feeds/$feed
@@ -179,6 +181,8 @@ for package in kmod-qca-dwmac-nss kmod-qca-nss-drv kmod-qca-nss-ecm \
 done
 
 rootfs_list=$(staging_dir/host/bin/unsquashfs4 -l -o $((6 * 1024 * 1024)) "${images[0]}")
+staging_dir/host/bin/unsquashfs4 -cat -o $((6 * 1024 * 1024)) \
+    "${images[0]}" etc/uci-defaults/99-zz-houyi-r1-network | cmp - "$recipe/config/firstboot-network.sh"
 if grep -Eq '/(private-key\.pem|key-build|authorized_keys|dropbear_[^/]*_host_key|tailscaled\.state|02-houyi-wan-management|98-houyi-wan-bootstrap-v2)$' <<< "$rootfs_list"; then
     printf 'Factory image contains private or diagnostic access files.\n' >&2
     exit 1
