@@ -13,9 +13,10 @@
 | 版本 | 固件文件 | 选哪个 |
 | --- | --- | --- |
 | [r1 精简版](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3) | `re-cs-03-nss-factory.bin` | 已发布，适合自己选装应用 |
+| [r2 应用版](firmware/r2-06b821c3/README.md) | `re-cs-03-nss-r2-apps-factory.bin` | 候选版，增加软件包管理、文件管理等应用和 eMMC 自动挂载 |
 | [r0 历史版](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r0-06b821c3) | `re-cs-03-nss-factory.bin` | 与 r1 同名，按 Release 标签和校验值区分 |
 
-刷完接 LAN 口，电脑恢复 DHCP，按有线网关地址打开 LuCI。r1 新装通常为 `192.168.1.1`，匹配原厂配置时为 `192.168.68.1`，已有 OpenWrt 配置保留原地址。
+刷完接 LAN 口，电脑恢复 DHCP，按有线网关地址打开 LuCI。r1 新装通常为 `192.168.1.1`，沿用原厂配置时为 `192.168.68.1`。r2 新装或匹配原厂配置时为 `192.168.69.1`，已有 OpenWrt 配置保留原地址。
 
 ## 2. 免拆刷机
 

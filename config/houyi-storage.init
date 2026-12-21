@@ -1,0 +1,144 @@
+#!/bin/sh /etc/rc.common
+# SPDX-License-Identifier: GPL-2.0-only
+# Run after S11fstab. Never reconfigure fstab, repair a disk, export a
+# share, or unmount a volume that may already be in use.
+START=15
+
+# Fixed on the router. The offline test sources this file into a scratch tree.
+storage_root=
+storage_device=/dev/mmcblk0p26
+storage_target=/srv/houyi-data
+
+storage_block() {
+    [ -b "$1" ] && [ ! -L "$1" ]
+}
+
+storage_layout() {
+    local sys="$storage_root/sys/class/block/mmcblk0p26"
+    [ "$(cat "$storage_root/tmp/sysinfo/board_name")" = jdcloud,re-cs-03 ] &&
+        storage_block "$storage_root$storage_device" &&
+        grep -qx 'PARTNAME=storage' "$sys/uevent" &&
+        [ "$(cat "$sys/partition")" = 26 ] &&
+        [ "$(cat "$sys/start")" = 3974690 ] &&
+        [ "$(cat "$sys/size")" = 115808701 ] &&
+        [ -d "$sys/holders" ] && [ -z "$(ls -A "$sys/holders")" ]
+}
+
+storage_unused() {
+    local devno
+    devno=$(cat "$storage_root/sys/class/block/mmcblk0p26/dev") || return 1
+    printf '%s\n' "$devno" | grep -Eq '^[0-9]+:[0-9]+$' || return 1
+    # Match the kernel device number even for mounts made through aliases.
+    awk -v dev="$devno" -v target="$storage_target" '
+        $3 == dev || $5 == target || index($5, target "/") == 1 { busy=1 }
+        END { exit !(NR && !busy) }
+    ' "$storage_root/proc/self/mountinfo" || return 1
+    if [ -e "$storage_root/proc/swaps" ]; then
+        awk -v dev="$storage_device" '$1 == dev { exit 1 }' \
+            "$storage_root/proc/swaps" || return 1
+    fi
+    return 0
+}
+
+storage_fstab_free() {
+    local entries file="$storage_root/etc/config/fstab"
+    [ ! -L "$file" ] || return 1
+    [ -e "$file" ] || return 0
+    [ -f "$file" ] || return 1
+    entries=$(uci -q show fstab) || return 1
+    # Ignore only the exact, anonymous, disabled entry created by block
+    # detect on first boot. Respect custom entries even when disabled.
+    printf '%s\n' "$entries" | awk -v uuid="$1" -v label="$2" \
+        -v dev="$storage_device" -v target="$storage_target" '
+        function check() {
+            if (section ~ /^@mount\[[0-9]+\]$/ && count == 3 &&
+                val["uuid"] == uuid && val["enabled"] == "0" &&
+                val["target"] == "/mnt/mmcblk0p26") return
+            path=val["target"]
+            sub(/\/+$/, "", path)
+            name=val["device"]
+            if (path == target || index(path, target "/") == 1 ||
+                tolower(val["uuid"]) == tolower(uuid) ||
+                (label != "" && val["label"] == label) ||
+                name == dev || name == "mmcblk0p26" ||
+                name == "/dev/disk/by-partlabel/storage" ||
+                name == "/dev/disk/by-uuid/" uuid ||
+                (label != "" && name == "/dev/disk/by-label/" label)) busy=1
+        }
+        BEGIN { quote=sprintf("%c",39) }
+        NF {
+            p=index($0,"=")
+            n=split(substr($0,1,p-1),key,/[.]/)
+            if (!p || key[1] != "fstab" || n < 2 || n > 3) exit 1
+            if (n == 2) {
+                check()
+                section=key[2]
+                for (k in val) delete val[k]
+                count=0
+            } else {
+                v=substr($0,p+1)
+                if (substr(v,1,1) == quote) v=substr(v,2,length(v)-2)
+                val[key[3]]=v
+                count++
+            }
+        }
+        END { check(); if (busy) exit 1 }
+    '
+}
+
+storage_clean() {
+    local bytes
+    # ext4 superblock at 1024, fields 0x38..0xeb (little endian).
+    # Require magic, VALID_FS only, no RECOVER, ORPHAN_PRESENT or orphan
+    # chain. Neither a substitute for fsck nor permission to run it at boot.
+    bytes=$(hexdump -v -s 1080 -n 180 -e '1/1 "%u "' "$storage_root$storage_device") || return 1
+    printf '%s\n' "$bytes" | awk -v mode="$1" '
+        NF == 180 && $1 == 83 && $2 == 239 && $3 == 1 && $4 == 0 &&
+        int($41/4)%2 == 0 && $47%2 == 0 && $177+$178+$179+$180 == 0 &&
+        (mode != "rw" || int($46/16)%2 == 0) { valid=1 }
+        END { exit !(NR == 1 && valid) }
+    '
+}
+
+storage_mountpoint() {
+    local parent="$storage_root/srv" target="$storage_root$storage_target" files
+    [ ! -L "$parent" ] && [ ! -L "$target" ] || return 1
+    [ -d "$parent" ] || mkdir "$parent" || return 1
+    [ -d "$target" ] || (umask 077; mkdir "$target") || return 1
+    files=$(ls -A "$target") && [ -z "$files" ]
+}
+
+start() {
+    local mode=ro options info uuid label cfg="$storage_root/etc/config/houyi"
+    [ ! -L "$cfg" ] || return 0
+    if [ -e "$cfg" ]; then
+        mode=$(uci -q get houyi.storage.mode) || return 0
+    fi
+    case "$mode" in
+        ro) options=ro,noload,nodev,nosuid,noexec ;;
+        rw) options=rw,nodev,nosuid,noexec,noatime ;;
+        off) return 0 ;;
+        *) logger -t houyi-storage 'Invalid storage mode. Skipping p26.'; return 0 ;;
+    esac
+
+    storage_layout && storage_unused || return 0
+    info=$(block info "$storage_root$storage_device") || return 0
+    # Only accept one unmounted ext4 result. Never evaluate disk labels.
+    case "$info" in *'
+'*) return 0 ;; esac
+    printf '%s\n' "$info" | grep -Eq '^/dev/mmcblk0p26: UUID="[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"( LABEL="[[:alnum:]_. -]+")?( VERSION="[0-9.]+")? TYPE="ext4"$' || return 0
+    uuid=$(printf '%s\n' "$info" | cut -d '"' -f 2)
+    label=$(printf '%s\n' "$info" | sed -n 's/.* LABEL="\([^"]*\)".*/\1/p')
+    storage_fstab_free "$uuid" "$label" || return 0
+    if ! storage_clean "$mode"; then
+        logger -t houyi-storage 'p26 ext4 state not clean or unavailable. Skipping without repair.'
+        return 0
+    fi
+    storage_mountpoint && storage_unused || return 0
+    if mount -t ext4 -o "$options" "$storage_root$storage_device" "$storage_root$storage_target"; then
+        logger -t houyi-storage "Mounted p26 at $storage_target ($mode)."
+    else
+        logger -t houyi-storage 'p26 mount failed. No repair or retry attempted.'
+        return 1
+    fi
+}

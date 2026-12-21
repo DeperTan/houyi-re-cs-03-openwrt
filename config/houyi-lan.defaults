@@ -1,0 +1,28 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Only the r1 migration's successful rename in THIS boot permits a change.
+# A persisted network.before or the address alone also matches existing r1 users.
+marker=/tmp/houyi-r2-migrated
+[ -f "$marker" ] && [ ! -L "$marker" ] || exit 0
+rm -f "$marker" || exit 1
+[ "$(cat /tmp/sysinfo/board_name)" = jdcloud,re-cs-03 ] || exit 0
+for file in /etc/config/network /etc/houyi-r1/network.before; do
+    [ -f "$file" ] && [ ! -L "$file" ] || exit 0
+done
+
+net() { uci -q get "network.$1"; }
+[ "$(net lan.proto)" = static ] &&
+    [ "$(net lan.ipaddr)" = 192.168.68.1 ] &&
+    [ "$(net lan.netmask)" = 255.255.255.0 ] &&
+    [ "$(net lan.device)" = br-lan ] &&
+    [ "$(net '@device[0].ports')" = 'lan1 lan2 lan3' ] &&
+    [ "$(net wan.device)" = wan ] &&
+    [ "$(net wan6.device)" = wan ] || exit 0
+
+if ! uci set network.lan.ipaddr=192.168.69.1 || ! uci commit network; then
+    uci -q revert network.lan.ipaddr
+    logger -t houyi-r2 'Failed to save the new default LAN address. Check network.lan.ipaddr.'
+    exit 1
+fi
+logger -t houyi-r2 'Migrated stock LAN to 192.168.69.1/24.'
+exit 0

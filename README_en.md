@@ -13,9 +13,10 @@ Use these images only on **RE-CS-03 with the stock eMMC layout**. Do not flash d
 | Edition | Image | When to choose it |
 | --- | --- | --- |
 | [r1 Lite](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3) | `re-cs-03-nss-factory.bin` | Published build for users who prefer to choose their own add-ons |
+| [r2 Apps](firmware/r2-06b821c3/README.md) | `re-cs-03-nss-r2-apps-factory.bin` | Candidate with a package manager, file manager, other apps and automatic eMMC mounting |
 | [r0 Archive](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r0-06b821c3) | `re-cs-03-nss-factory.bin` | Same filename as r1. Verify the release tag and checksum |
 
-After installation, connect to LAN, enable DHCP and open the wired gateway in a browser. r1 usually uses `192.168.1.1` on a clean install and `192.168.68.1` with matching stock settings. Existing OpenWrt configurations keep their LAN address.
+After installation, connect to LAN, enable DHCP and open the wired gateway in a browser. r1 usually uses `192.168.1.1` on a clean install and `192.168.68.1` with matching stock settings. r2 uses `192.168.69.1` for both cases and keeps an existing OpenWrt address.
 
 ## 2. Install without disassembly
 

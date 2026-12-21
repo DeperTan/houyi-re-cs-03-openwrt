@@ -1,0 +1,10 @@
+{
+  "houyi-storage": {
+    "description": "Manage automatic mounting of the Houyi eMMC data partition",
+    "read": {
+      "uci": ["houyi"],
+      "ubus": { "luci": ["getMountPoints"] }
+    },
+    "write": { "uci": ["houyi"] }
+  }
+}

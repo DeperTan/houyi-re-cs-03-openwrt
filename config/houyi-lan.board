@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# board_detect loads this after 02_network. Keep the existing DSA ports.
+# config_generate uses these defaults only when network is empty.
+[ "$(cat /tmp/sysinfo/board_name)" = jdcloud,re-cs-03 ] || exit 0
+
+. /lib/functions/uci-defaults.sh
+board_config_update
+ucidef_set_interface lan ipaddr 192.168.69.1 netmask 255.255.255.0
+board_config_flush
