@@ -1,0 +1,33 @@
+Verified real 50647040 byte archive
+BOOT request
+PASS request real overlay pivot on vda22
+PASS request verified offline cache on vda22
+houyi-extroot: Eligible p23 checked read-only.
+houyi-extroot: LAN is up. One automatic reboot will apply p23 Extroot.
+PASS p22 ready, auto-migration request and reboot scheduled
+PASS request disabled SquashFS and swap entries retained
+/dev/vda22              106420     49512     47736  51% /overlay
+R3_VM_STATUS=0
+BOOT switch
+houyi-extroot: Verified p23 copy complete. Handing off to mount_root.
+PASS switch real overlay pivot on vdb23
+PASS switch verified offline cache on vdb23
+houyi-extroot: p23 is already the writable overlay. Keeping it.
+PASS cloned configuration and write through the p23 overlay
+PASS switch disabled SquashFS and swap entries retained
+/dev/vdb23              996780     49528    878440   5% /overlay
+R3_VM_STATUS=0
+BOOT persist
+PASS persist real overlay pivot on vdb23
+PASS persist verified offline cache on vdb23
+PASS p23-only write survived a new boot
+PASS persist disabled SquashFS and swap entries retained
+/dev/vdb23              996780     49528    878440   5% /overlay
+R3_VM_STATUS=0
+BOOT missing
+PASS missing real overlay pivot on vda22
+PASS missing verified offline cache on vda22
+PASS no external disk, fstools fell back to intact writable p22
+PASS missing disabled SquashFS and swap entries retained
+/dev/vda22              106420     49516     47732  51% /overlay
+R3_VM_STATUS=0
