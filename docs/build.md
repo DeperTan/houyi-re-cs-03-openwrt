@@ -1,5 +1,7 @@
 # 自行编译指南
 
+复现 r2 应用版请使用 [r2 构建说明](../firmware/r2-06b821c3/README.md)。
+
 ## 复现 r1 发布文件
 
 在 Debian 12 上安装 squashfs-tools 4.5.1、fakeroot 和 Python 3。检出本仓库的 r1 标签，取[已发布的 r0 工厂镜像](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r0-06b821c3)作为输入，在仓库根目录用普通用户执行。

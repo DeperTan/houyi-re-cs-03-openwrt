@@ -8,13 +8,15 @@ OpenWrt NSS firmware and build scripts for the JDCloud Houyi AX3000 (**RE-CS-03*
 
 ## 1. Download
 
-Use these images only on **RE-CS-03 with the stock eMMC layout**. Do not flash devices converted to the community big-partition layout. Download the `.bin` and matching `.sha256`, then [verify the file](firmware/README_en.md). All editions use the same installation steps.
+Only for **RE-CS-03 with the original eMMC layout**. Do not flash devices converted to the community big-partition layout. [Check your download](firmware/README_en.md) before flashing.
 
-| Edition | Image | When to choose it |
+| Edition | Download | Includes |
 | --- | --- | --- |
-| [r1 Lite](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3) | `re-cs-03-nss-factory.bin` | Published build for users who prefer to choose their own add-ons |
-| [r2 Apps](firmware/r2-06b821c3/README.md) | `re-cs-03-nss-r2-apps-factory.bin` | Candidate with a package manager, file manager, other apps and automatic eMMC mounting |
+| [r2 Apps](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r2-06b821c3) | [Offline ZIP](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/download/r2-06b821c3/re-cs-03-nss-r2-offline.zip) | Full KuCat menus, PassWall2, SmartDNS, package manager and automatic eMMC mounting |
+| [r1 Lite](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3) | `re-cs-03-nss-factory.bin` | Choose your own extra apps |
 | [r0 Archive](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r0-06b821c3) | `re-cs-03-nss-factory.bin` | Same filename as r1. Verify the release tag and checksum |
+
+**For r2**, extract the ZIP and upload only the `.bin` in U-Boot. After rebooting, use the [included installer](firmware/r2-06b821c3/INSTALL.txt) on your PC to add the Mihomo core over LAN. It works offline and keeps an existing core.
 
 After installation, connect to LAN, enable DHCP and open the wired gateway in a browser. r1 usually uses `192.168.1.1` on a clean install and `192.168.68.1` with matching stock settings. r2 uses `192.168.69.1` for both cases and keeps an existing OpenWrt address.
 

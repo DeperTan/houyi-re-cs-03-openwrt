@@ -1,0 +1,44 @@
+京东云后羿 AX3000 RE-CS-03  |  OpenWrt NSS r2  |  应用版
+
+仅限原厂 eMMC 布局和兼容 U-Boot，实测版本为 25.02.06。请先备份。
+已改大分区、型号或布局不明时请停止。勿在 LuCI 系统升级页上传。
+离线安装需要一台带网口和 SSH 客户端的电脑。全程无需访问互联网。
+
+1. 校验并解压整个 ZIP。电脑有线口设为 192.168.1.2/24，网关留空。
+   连接后羿 WAN 口，按住 JOY 接通电源，绿灯常亮后松手。
+2. 打开 http://192.168.1.1/ 的 Firmware update 页面，只上传
+   re-cs-03-nss-r2-apps-factory.bin 一次。请勿上传 ZIP 或 GZ。
+   等待写入和自动重启，全程保持供电。
+3. 网线换回 LAN1，电脑有线口恢复 DHCP。打开有线网关并设置管理员密码。
+   新装为 http://192.168.69.1/，升级保留已有 OpenWrt 地址和语言。
+4. 在电脑解压目录执行下面一条命令。将网卡名或地址改成实际值。
+   Windows PowerShell
+     .\install-r2.ps1 -AppsOnly -Ethernet "以太网" -Router 192.168.69.1
+   Linux / macOS
+     sh ./install-r2.sh 192.168.69.1
+   核对 SSH 主机指纹后，按提示输入本机路由器管理员密码。
+   脚本仅安装离线 Mihomo 核心，已有非空核心会保留。失败后可重复第 4 步。
+   如果 p23 不符合条件，请检查挂载与空间，勿自行格式化分区。
+
+Windows 可选引导方式
+  在第 1 步完成后运行 .\install-r2.ps1 -Ethernet "以太网"。
+  脚本同时负责上传固件和安装核心。请按提示手动换线并恢复 DHCP。
+  不要再用网页重复上传。只想校验文件时运行 .\install-r2.ps1 -VerifyOnly。
+
+English
+Stock RE-CS-03 eMMC layout only. Back up first. Tested with U-Boot 25.02.06.
+1. Verify and extract the ZIP. Set Ethernet to 192.168.1.2/24, no gateway.
+   Connect to WAN and power on with JOY held until the green LED is steady.
+2. Open Firmware update at http://192.168.1.1/ and upload only the .bin once.
+   Keep power connected while it writes and reboots.
+3. Move to LAN1, restore DHCP and open the wired gateway. Set an admin password.
+   Fresh defaults use 192.168.69.1. Existing OpenWrt settings take priority.
+4. Run on your PC from this directory. Substitute the wired adapter and gateway.
+   Windows PowerShell
+     .\install-r2.ps1 -AppsOnly -Ethernet "Ethernet" -Router 192.168.69.1
+   Linux / macOS
+     sh ./install-r2.sh 192.168.69.1
+   Check the SSH fingerprint. The installer keeps any existing nonempty core.
+   If installation fails, check p23 and rerun only step 4. No Internet required.
+
+https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r2-06b821c3

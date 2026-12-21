@@ -1,5 +1,7 @@
 # Building from Source
 
+Reproduce r2 Apps with the [r2 build instructions](../../firmware/r2-06b821c3/README.md).
+
 ## Reproduce the r1 release
 
 On Debian 12 with squashfs-tools 4.5.1, fakeroot and Python 3, use the pinned [r0 factory image](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r0-06b821c3) and check out the r1 tag. From the repository root, run the following commands as a regular user.

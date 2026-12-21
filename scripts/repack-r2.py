@@ -19,9 +19,17 @@ r1 = runpy.run_path(str(HERE / "repack-r1.py"))
 require, manifest = r1["require"], r1["manifest"]
 OFFSET, R1, R2 = r1["OFFSET"], r1["R1"], b"r2-06b821c3"
 SHA = "1eccd3716ab95af4b416a6345a53df126510256b7d6cc365eba9a9fcef3a1930"
-APPS = ("acl", "ddns", "filemanager", "package-manager", "watchcat", "wifischedule")
+APPS = ("acl", "ddns", "filemanager", "package-manager", "watchcat", "wifischedule",
+        "smartdns", "nlbwmon", "upnp", "adblock-fast", "passwall2")
 REQUEST = [pkg for x in APPS for pkg in ("luci-app-" + x, "luci-i18n-" + x + "-zh-cn")]
-EXTRA = {"watchcat", "wifischedule", "ddns-scripts", "ddns-scripts-services", "resolveip"}
+EXTRA = set(("watchcat wifischedule ddns-scripts ddns-scripts-services resolveip "
+             "smartdns miniupnpd-nftables libcap-ng nlbwmon luci-lib-chartjs adblock-fast "
+             "tcping geoview v2ray-geoip v2ray-geosite xray-core chinadns-ng coreutils "
+             "coreutils-base64 coreutils-nohup coreutils-timeout libuci-lua lyaml").split())
+CORE = "houyi-openclash-core"
+STAGED = {"etc/openclash/core", "etc/openclash/core/clash_meta", "lib/apk/packages/" + CORE + ".list"}
+LINKS = {"usr/lib/libcap-ng.so": "libcap-ng.so.0.0.0",
+         "usr/lib/libcap-ng.so.0": "libcap-ng.so.0.0.0", "usr/sbin/nlbw": "nlbwmon"}
 SCRIPTS = {
     "houyi-lan.board": "etc/board.d/99-z-houyi-lan",
     "houyi-lan.defaults": "etc/uci-defaults/99-zzz-houyi-lan",
@@ -61,30 +69,48 @@ def install(target, cache, work):
         data = (cache / filename).read_bytes()
         require(hashlib.sha256(data).hexdigest() == digest, f"Wrong SHA-256: {filename}")
         dest.write_bytes(data)
-    feeds = sorted(pkgdir.glob("*/packages.adb"))
-    require(len(feeds) == 3 and len(list(pkgdir.glob("*/*.apk"))) == 17, "Wrong cache")
+    # Keep the additional feed key in the disposable root only. Use the
+    # matching vendor index first when multiple feeds share a version string.
+    feeds = [pkgdir / name / "packages.adb" for name in
+             ("passwall2", "passwall_packages", "base", "luci", "packages")]
+    require(len(list(pkgdir.glob("*/*.apk"))) == 45, "Wrong cache")
     repos = work / "repositories"
     repos.write_text("".join(str(p) + "\n" for p in feeds))
     cmd = ["qemu-aarch64-static", "-U", "LD_PRELOAD", "-U", "LD_LIBRARY_PATH",
            "-L", tree, tree / "usr/bin/apk", "--root", tree,
            "--arch", "aarch64_cortex-a53", "--repositories-file", repos, "--no-network"]
-    subprocess.run([*cmd, "verify", *feeds], check=True)
     prev = versions(tree)
     before = manifest(tree)
-    subprocess.run([*cmd, "add", "--no-scripts", *REQUEST], check=True)
+    subprocess.run([*cmd, "verify", *feeds[2:]], check=True)
+    key = tree / "etc/apk/keys/apk.pub"
+    require(not key.exists(), "Third party key already present")
+    shutil.copyfile(pkgdir / "apk.pub", key)
+    subprocess.run([*cmd, "verify", *feeds[:2]], check=True)
+    subprocess.run([*cmd, "del", "--no-scripts", CORE], check=True)
+    subprocess.run([*cmd, "add", "--no-scripts", *REQUEST, "xray-core", "chinadns-ng",
+                    "v2ray-geosite=202612102204.1", "v2ray-geoip=202612100020.1"], check=True)
+    key.unlink()
     (tree / "lib/apk/db/lock").unlink(missing_ok=True)
     (tree / "tmp/log/apk.log").unlink(missing_ok=True)
     if (tree / "tmp/log").exists():
         (tree / "tmp/log").rmdir()
     after = manifest(tree)
-    changed = {key for key in before if before[key] != after.get(key)}
+    require(before.keys() - after.keys() == STAGED, "Unexpected removal")
+    changed = {key for key in before.keys() & after.keys() if before[key] != after[key]}
     require(changed == {"etc/apk/world", "lib/apk/db/installed", "lib/apk/db/scripts.tar.gz"},
             f"Unexpected changes by apk: {sorted(changed)}")
     now = versions(tree)
-    require(len(prev) == 285 and prev.items() <= now.items()
+    require(len(prev) == 285 and CORE in prev and CORE not in now, "Core relocation failed")
+    del prev[CORE]
+    require(len(now) == 329 and prev.items() <= now.items()
             and now.keys() - prev.keys() == set(REQUEST) | EXTRA, "Unexpected package change")
     for name in APPS:
         pkg = "luci-app-" + name
+        if name == "passwall2":
+            require((tree / "usr/lib/lua/luci/controller/passwall2.lua").is_file()
+                    and (tree / "usr/share/rpcd/acl.d/luci-app-passwall2.json").is_file(),
+                    "Missing Lua controller")
+            continue
         menus = json.loads((tree / f"usr/share/luci/menu.d/{pkg}.json").read_text())
         acl = json.loads((tree / f"usr/share/rpcd/acl.d/{pkg}.json").read_text())
         require(acl and menus, "Missing ACL or menu")
@@ -98,9 +124,16 @@ def install(target, cache, work):
     require(not any(str(work).encode() in (tree / k).read_bytes()
                     for k in changed | (after.keys() - before.keys())
                     if not (tree / k).is_symlink() and (tree / k).is_file()), "Embedded build path")
+    for key in sorted(STAGED, reverse=True):
+        path = target / key
+        path.rmdir() if path.is_dir() else path.unlink()
     for key in sorted(changed | (after.keys() - before.keys())):
         src, dest = tree / key, target / key
-        require(not src.is_symlink() and not dest.is_symlink(), f"Unexpected APK symlink: {key}")
+        require(not dest.is_symlink(), f"Unexpected destination symlink: {key}")
+        if src.is_symlink():
+            require(os.readlink(src) == LINKS.get(key), f"Unexpected APK symlink: {key}")
+            dest.symlink_to(LINKS[key])
+            continue
         if src.is_dir():
             dest.mkdir()
         else:
@@ -160,6 +193,8 @@ def build(source, cache, work):
     r1["extract"](original, tree)
     install(tree, cache, work)
     defaults(tree)
+    runpy.run_path(str(HERE / "r2-ui.py"))["apply"](tree)
+    runpy.run_path(str(HERE / "r2-apps.py"))["apply"](tree)
     expected = manifest(tree)
     sq = work / "root.sq"
     subprocess.run(["mksquashfs", tree, sq, "-quiet", "-no-progress", "-noappend", "-all-root",
@@ -174,7 +209,8 @@ def build(source, cache, work):
     candidate, extracted = work / "r2.bin", work / "check"
     candidate.write_bytes(data)
     old, new = r1["image_modes"](original), r1["image_modes"](candidate)
-    require(all(new.get(k) == v for k, v in old.items()), "Ownership or permissions changed")
+    require(all(new.get(k) == v for k, v in old.items() if k.lstrip("/") not in STAGED),
+            "Ownership or permissions changed")
     require(all(new[k][1] == "0/0" for k in new.keys() - old.keys()), "Wrong new owner")
     r1["extract"](candidate, extracted)
     actual = manifest(extracted)

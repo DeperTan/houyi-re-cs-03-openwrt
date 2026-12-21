@@ -45,15 +45,21 @@ shift
 for suite in "$@"; do
     case "$suite" in
         apps)
+            run_guest /usr/bin/ucode -cmodule -o /dev/null /usr/share/ucode/luci/runtime.uc
+            run_guest /usr/bin/xray version >"$guest/xray-version"
+            grep -q 'Xray 26' "$guest/xray-version"
+            run_guest /usr/sbin/smartdns -v >"$guest/smartdns-version" 2>&1
+            grep -q 'smartdns 48' "$guest/smartdns-version"
+            run_guest /bin/sh -n /usr/sbin/houyi-apps
             run_guest /usr/libexec/package-manager-call list-installed > "$guest/apps.json"
             python3 -I - "$guest/apps.json" <<'PY'
 import json, sys
 packages = json.load(open(sys.argv[1]))
 required = {"luci-app-" + name for name in
-            "package-manager acl filemanager ddns watchcat wifischedule".split()}
-if not (len(packages) == 302 and required <= {p["name"] for p in packages}):
+            "package-manager acl filemanager ddns watchcat wifischedule smartdns nlbwmon upnp adblock-fast passwall2 openclash tailscale-community".split()}
+if not (len(packages) == 329 and required <= {p["name"] for p in packages}):
     sys.exit("Unexpected LuCI package list")
-print("PASS LuCI lists 302 packages including all six new apps")
+print("PASS LuCI lists 329 packages including all eleven new apps")
 PY
             ;;
         lan|storage|migration) run_guest /bin/sh "/tests/$suite.sh" ;;

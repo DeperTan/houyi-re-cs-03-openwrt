@@ -7,7 +7,7 @@ Sections follow the actual order of operations on real hardware. Devices that al
 ## 1. Prerequisites
 
 1. **Check the model.** Verify the label reads **`RE-CS-03`** and the device uses the stock eMMC partition layout. The original record started from `JDCOS-4.5.3.r4532`. The NSS web installation was retested with compatible U-Boot already installed. Verify other models and layouts separately. In particular, devices repartitioned by the Enshan "big-partition U-Boot" tutorial (tid=8428102) — where rootfs becomes a 256 MiB `p15` — are **incompatible** with this image and will not boot it; this image supports the stock partition table only.
-2. **Download the firmware.** Get `re-cs-03-nss-factory.bin` and verify its SHA-256 using the [image guide](../../firmware/README_en.md). The [older recovery image](../../firmware/README_en.md#2-older-recovery-image) is available if needed.
+2. **Download the firmware.** Get the r2 offline ZIP or r1 BIN and verify its SHA-256 using the [image guide](../../firmware/README_en.md). The [older recovery image](../../firmware/README_en.md#2-older-recovery-image) is available if needed.
 3. **Prepare one Ethernet cable and a stable power supply**, and unplug all other cables from the router. The full backup of the stock partitions happens in [Section 3](#3-back-up-the-stock-partitions).
 
 ## 2. Get a root Telnet shell from stock firmware
@@ -151,10 +151,10 @@ Once both slots pass verification, follow [Section 5](#5-enter-u-boot-web-recove
 1. Select your verified **`factory.bin`** file in the `Firmware update` form and submit once.
 2. Once `UPDATE IN PROGRESS` appears, **do not power off or refresh the page**. Wait for the router to finish flashing and reboot automatically.
 
-The equivalent command-line upload (use `curl`, see the note below):
+For r2, extract the ZIP first. Upload only the BIN. For r1, substitute `re-cs-03-nss-factory.bin` in the following command.
 
 ```sh
-curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http://192.168.1.1/
+curl -F "firmware=@re-cs-03-nss-r2-apps-factory.bin;type=application/octet-stream" http://192.168.1.1/
 ```
 
 > **Note:** The multipart body produced by PowerShell 7's `Invoke-WebRequest -Form` is rejected (connection reset) by the lwIP upload service inside U-Boot. On Windows, use the built-in `curl.exe` instead.
@@ -162,7 +162,7 @@ curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http:
 ## 7. First Boot
 
 1. After the reboot, move your Ethernet cable from WAN to a **LAN** port and switch your PC back to DHCP.
-2. Open the gateway address assigned to the wired adapter in a browser. Check the version in LuCI and set an administrator password. A stock configuration migrated by r1 keeps `192.168.68.1`. A fresh configuration normally uses `192.168.1.1`. Custom setups may differ.
+2. Open the wired gateway in a browser. Check LuCI and set an admin password. Fresh r2 uses `192.168.69.1`. Existing OpenWrt settings take priority. For r2, follow the [offline instructions](../../firmware/r2-06b821c3/INSTALL.txt) to install the Mihomo core from your PC.
 3. Verify LAN access and eMMC detection, then perform one clean reboot. Proceed to [First-Time Setup](configure.md) and [Validation](validation.md).
 
 > The first LuCI login may take 1–2 minutes: the first boot loads NSS firmware and initializes services. Wait a moment and refresh the page.
@@ -170,7 +170,7 @@ curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http:
 ## 8. Troubleshooting
 
 * **Can't reach U-Boot**: Check that the cable is in the **WAN** port, your PC IP is `192.168.1.2/24` with no gateway, and the JOY button isn't stuck. Stop if the page or version doesn't match.
-* **No DHCP after flashing.** Check the physical link on LAN first. If there is a link, try `192.168.68.2/24` to reach `192.168.68.1`, then `192.168.1.2/24` to reach `192.168.1.1`. Leave the gateway blank and restore DHCP afterwards. A custom subnet may still be in use. Do not clear the overlay to test this.
+* **No DHCP after flashing.** Check the physical link on LAN first. For fresh r2 try `192.168.69.2/24` to reach `192.168.69.1`. For r1 try `192.168.68.2/24` to reach `192.168.68.1`, then `192.168.1.2/24` to reach `192.168.1.1`. Leave the gateway blank and restore DHCP afterwards. A custom subnet may still be in use. Do not clear the overlay to test this.
 * **Still unreachable**: Follow the [Recovery Guide](recovery.md) to flash a known-good image via U-Boot.
 * **Upload connection reset instantly**: This is PowerShell 7's `Invoke-WebRequest -Form` multipart being rejected by the lwIP service inside U-Boot. Use `curl` instead (see Section 6).
 * **JOY does nothing**: Enter recovery with the physical **JOY button**, not the reset pinhole; the pinhole is only a last-resort fallback. Also note the U-Boot recovery page only listens on the **WAN** port — after flashing, move the cable back to a LAN port.

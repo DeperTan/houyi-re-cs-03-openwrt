@@ -7,7 +7,7 @@
 ## 1. 刷机前准备
 
 1. **确认硬件**。检查机身铭牌为 **`RE-CS-03`**，且保持原厂 eMMC 分区表。最初记录的原厂版本为 `JDCOS-4.5.3.r4532`，NSS 网页安装复测从已有兼容 U-Boot 的设备开始。其他型号或改过分区的机器需另行核对。特别注意：按恩山「大分区 U-Boot」教程（tid=8428102）重划过分区的设备（rootfs 变为 256 MiB 的 p15 布局）与本固件**不兼容**，刷错会无法启动；本固件仅适用原厂分区表。
-2. **准备固件**。按[镜像说明](../firmware/README.md)下载 `re-cs-03-nss-factory.bin` 并核对 SHA-256。需要备用时可提前下载[旧版恢复镜像](../firmware/README.md#2-旧版恢复镜像)。
+2. **准备固件**。按[镜像说明](../firmware/README.md)下载 r2 离线 ZIP 或 r1 的 BIN 文件 并核对 SHA-256。需要备用时可提前下载[旧版恢复镜像](../firmware/README.md#2-旧版恢复镜像)。
 3. **准备网线与稳定电源**，拔掉路由器上其他多余的网线。原厂分区与个人数据的完整备份在[第 3 节](#3-备份原厂分区)进行。
 
 ## 2. 从原厂后台开启免拆机 Telnet 终端
@@ -151,10 +151,10 @@ SSH 登录路由器，确认 `mmcblk0` 逻辑扇区为 512 字节，并核对 `/
 1. 在 `Firmware update` 页面选择已校验好的 **`factory.bin`**，点击提交（只点一次）。
 2. 页面显示 `UPDATE IN PROGRESS` 后**保持供电，不要断电也不要刷新页面**，等待刷写完成并自动重启。
 
-命令行上传的等价写法（推荐 `curl`，注意见下）：
+r2 先完整解压 ZIP，只上传其中的 BIN。以下命令以 r2 为例，r1 请换成 `re-cs-03-nss-factory.bin`。
 
 ```sh
-curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http://192.168.1.1/
+curl -F "firmware=@re-cs-03-nss-r2-apps-factory.bin;type=application/octet-stream" http://192.168.1.1/
 ```
 
 > **注意**：PowerShell 7 的 `Invoke-WebRequest -Form` 生成的 multipart 会被 U-Boot 内置的 lwIP 上传服务立即重置连接。在 Windows 上请使用系统自带的 `curl.exe`。
@@ -162,7 +162,7 @@ curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http:
 ## 7. 首次启动与检查
 
 1. 路由器重启后，把网线从 WAN 口拔出，改插到任意 **LAN 口**，电脑网卡恢复为自动获取 IP（DHCP）。
-2. 查看电脑有线网卡收到的网关地址，用浏览器打开这个地址登录 LuCI，核对版本并设置管理员密码。迁移原厂旧配置后通常为 `192.168.68.1`，空白配置通常为 `192.168.1.1`。自定义网段以实际网关为准。
+2. 用有线网关打开 LuCI，核对版本并设置管理员密码。r2 新装地址为 `192.168.69.1`，保留已有 OpenWrt 地址。r2 用户请在电脑上按[离线安装说明](../firmware/r2-06b821c3/INSTALL.txt)补齐 Mihomo 核心。
 3. 确认 LAN 管理正常、eMMC 分区识别正常后，先在后台正常重启一次。之后按[首次配置](configure.md)设置网络与存储，并对照[验收清单](validation.md)跑一遍测试。
 
 > 首次进入 LuCI 可能需要等 1–2 分钟：首次启动要加载 NSS 固件并初始化服务，稍等再刷新页面。
@@ -170,7 +170,7 @@ curl -F "firmware=@re-cs-03-nss-factory.bin;type=application/octet-stream" http:
 ## 8. 常见问题排查
 
 * **打不开 U-Boot 页面**：检查网线是否插在 **WAN 口**、电脑 IP 是否设为 `192.168.1.2/24` 且网关留空、JOY 键有没有卡住。如果页面或版本号对不上，立即停止操作。
-* **拿不到 DHCP 地址**。先检查电脑连接 LAN 时能否协商速率。有链路时可临时设置 `192.168.68.2/24` 访问 `192.168.68.1`，再尝试 `192.168.1.2/24` 访问 `192.168.1.1`，网关留空，检查后恢复 DHCP。改过 LAN 地址的设备还需检查原网段。不要为排查而清空可写层。
+* **拿不到 DHCP 地址**。先检查电脑连接 LAN 时能否协商速率。r2 新装可临时设置 `192.168.69.2/24` 访问 `192.168.69.1`。r1 可临时设置 `192.168.68.2/24` 访问 `192.168.68.1`，再尝试 `192.168.1.2/24` 访问 `192.168.1.1`，网关留空，检查后恢复 DHCP。改过 LAN 地址的设备还需检查原网段。不要为排查而清空可写层。
 * **彻底连不上后台**。按[恢复指南](recovery.md)从 U-Boot 重装或恢复。
 * **上传时连接被立即重置**：这是 PowerShell 7 `Invoke-WebRequest -Form` 的 multipart 与 U-Boot 内置 lwIP 服务不兼容，改用 `curl`（见第 6 节）。
 * **按 JOY 没反应**：进恢复页按的是机身 **JOY 实体按键**，不是复位小孔；复位小孔仅在 JOY 方案失效时作为兜底。另外 U-Boot 恢复页只监听 **WAN 口**，刷完进入系统必须把网线换回 LAN 口。

@@ -8,13 +8,15 @@
 
 ## 1. 下载固件
 
-仅适用于 **RE-CS-03 原厂 eMMC 分区表**。改过社区「大分区 U-Boot」布局的设备请勿刷入。下载 `.bin` 和同名 `.sha256`，按[镜像说明](firmware/README.md)校验。各版刷入步骤相同。
+仅适用于 **RE-CS-03 原厂 eMMC 分区表**。改过社区「大分区 U-Boot」布局的设备请勿刷入。下载后先[校验文件](firmware/README.md)。
 
-| 版本 | 固件文件 | 选哪个 |
+| 版本 | 下载 | 选哪个 |
 | --- | --- | --- |
-| [r1 精简版](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3) | `re-cs-03-nss-factory.bin` | 已发布，适合自己选装应用 |
-| [r2 应用版](firmware/r2-06b821c3/README.md) | `re-cs-03-nss-r2-apps-factory.bin` | 候选版，增加软件包管理、文件管理等应用和 eMMC 自动挂载 |
+| [r2 应用版](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r2-06b821c3) | [下载离线 ZIP](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/download/r2-06b821c3/re-cs-03-nss-r2-offline.zip) | 预装 PassWall2、SmartDNS、软件包管理等，默认完整菜单，支持 eMMC 自动挂载 |
+| [r1 精简版](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3) | `re-cs-03-nss-factory.bin` | 适合自己选装应用 |
 | [r0 历史版](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r0-06b821c3) | `re-cs-03-nss-factory.bin` | 与 r1 同名，按 Release 标签和校验值区分 |
+
+**r2** 解压后只把 `.bin` 上传到 U-Boot。重启后在电脑上按[包内说明](firmware/r2-06b821c3/INSTALL.txt)通过网线补齐 Mihomo 核心，全程无需联网，已有核心会保留。
 
 刷完接 LAN 口，电脑恢复 DHCP，按有线网关地址打开 LuCI。r1 新装通常为 `192.168.1.1`，沿用原厂配置时为 `192.168.68.1`。r2 新装或匹配原厂配置时为 `192.168.69.1`，已有 OpenWrt 配置保留原地址。
 

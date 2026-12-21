@@ -1,0 +1,36 @@
+reference FIT kernel SHA256 e764609d4ef9100c6e18d6e044e14dee12590fc350cada7a1fcec9d484a15be6
+reference FIT PREL32 exported symbols 9227
+reference vermagic 6.18.66 SMP mod_unload aarch64
+reference FIT vs rebuilt kernel missing 0 extra 0
+control nf_tproxy_ipv4.ko identical
+control nf_tproxy_ipv6.ko identical
+control nft_tproxy.ko identical
+control nf_tables.ko identical
+control nf_defrag_ipv4.ko identical
+control nf_defrag_ipv6.ko identical
+control nf_conntrack.ko identical
+nf_socket_ipv4 __inet_lookup_established vmlinux
+nf_socket_ipv4 __inet_lookup_listener vmlinux
+nf_socket_ipv4 refcount_warn_saturate vmlinux
+nf_socket_ipv4 skb_copy_bits vmlinux
+nf_socket_ipv4 udp4_lib_lookup vmlinux
+verified nf_socket_ipv4 kernel only 4144 bytes
+nf_socket_ipv6 __stack_chk_fail vmlinux
+nf_socket_ipv6 inet6_lookup vmlinux
+nf_socket_ipv6 ipv6_find_hdr vmlinux
+nf_socket_ipv6 ipv6_skip_exthdr vmlinux
+nf_socket_ipv6 skb_copy_bits vmlinux
+nf_socket_ipv6 udp6_lib_lookup vmlinux
+verified nf_socket_ipv6 kernel only 4000 bytes
+nft_socket cgroup_get_from_path vmlinux
+nft_socket nf_sk_lookup_slow_v4 nf_socket_ipv4
+nft_socket nf_sk_lookup_slow_v6 nf_socket_ipv6
+nft_socket nft_chain_validate_hooks nf_tables
+nft_socket nft_dump_register nf_tables
+nft_socket nft_parse_register_store nf_tables
+nft_socket nft_register_expr nf_tables
+nft_socket nft_unregister_expr nf_tables
+nft_socket nla_put vmlinux
+nft_socket sock_gen_put vmlinux
+verified nft_socket nf_tables,nf_socket_ipv4,nf_socket_ipv6 7344 bytes
+PASS offline compatibility checks. No runtime loading performed.

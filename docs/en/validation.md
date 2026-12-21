@@ -1,5 +1,7 @@
 # Hardware Validation
 
+See [r2 on-device validation](../../firmware/r2-06b821c3/README.md).
+
 ## r1-06b821c3 validation (2026-12-21)
 
 One RE-CS-03 with the original partition layout was tested in separate stages.

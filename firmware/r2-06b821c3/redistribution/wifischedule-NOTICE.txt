@@ -1,0 +1,22 @@
+wifischedule 1.1.0-r0 (OpenWrt package metadata: PRPL)
+luci-app-wifischedule and luci-i18n-wifischedule-zh-cn (ISC)
+
+Copyright (c) 2016, prpl Foundation
+Copyright  ANNO DOMINI  2024  Jan Chren ~rindeal  <dev.rindeal{a}gmail.com>
+Author: Nils Koenig <openwrt@newk.it>
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without
+fee is hereby granted, provided that the above copyright notice and this permission notice appear
+in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE
+INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE
+FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Original notices in r2-app-sources.zip
+  packages/net/wifischedule/LICENSE
+  packages/net/wifischedule/net/usr/bin/wifi_schedule.sh (includes Jan Chren's copyright)
+  luci/applications/luci-app-wifischedule/Makefile
+  luci/applications/luci-app-wifischedule/htdocs/luci-static/resources/view/wifischedule/wifischedule.js
