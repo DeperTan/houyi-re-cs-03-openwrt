@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Run in ROM before do_mount_root, never during failsafe or initramfs.
+houyi_extroot_before_mount() {
+    [ "${FAILSAFE:-}" != true ] && [ ! -e /tmp/.failsafe ] || return 0
+    PREINIT=1 /usr/sbin/houyi-extroot migrate ||
+        echo 'houyi-extroot: preflight or migration stopped. Continuing normal boot.'
+    return 0
+}
+[ "${INITRAMFS:-}" = 1 ] || boot_hook_add preinit_main houyi_extroot_before_mount

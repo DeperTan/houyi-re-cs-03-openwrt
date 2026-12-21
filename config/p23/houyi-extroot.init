@@ -1,0 +1,9 @@
+#!/bin/sh /etc/rc.common
+# SPDX-License-Identifier: GPL-2.0-only
+START=16
+
+boot() {
+    /rom/usr/sbin/houyi-extroot probe ||
+        logger -t houyi-extroot 'probe skipped. No change to active Overlay.'
+    return 0
+}

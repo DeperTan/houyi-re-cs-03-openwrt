@@ -1,0 +1,9 @@
+#!/bin/sh /etc/rc.common
+# SPDX-License-Identifier: GPL-2.0-only
+START=96
+
+boot() {
+    /rom/usr/sbin/houyi-extroot commit ||
+        logger -t houyi-extroot 'commit skipped. No change to active Overlay.'
+    return 0
+}

@@ -1,0 +1,9 @@
+#!/bin/sh /etc/rc.common
+# SPDX-License-Identifier: GPL-2.0-only
+# Run after pivot and before S10boot processes the newly installed UCI defaults.
+START=09
+boot() {
+    /rom/usr/sbin/houyi-offline ||
+        logger -t houyi-offline 'Offline setup stopped. Boot continues. See /tmp/houyi-offline.log.'
+    return 0
+}

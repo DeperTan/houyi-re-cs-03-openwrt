@@ -4,7 +4,7 @@
 
 保留 U-Boot、GPT、两套系统槽和 p26 数据盘。让首次安装的系统在原厂网络迁移完成后，将软件安装、配置写入等操作使用的可写层从 128 MiB 的 p22 切到 1 GiB 的 p23。两者容量不叠加。此改动不会扩大只读固件槽，也不负责分发额外的应用文件。
 
-这是隔离实验，不是可刷镜像。线上 r2 保持原样。测试输入是 r2 解包后的公开文件，未使用用户的备份内容、Wi-Fi 配置或密钥。
+前四节记录早期原型的范围。第五节使用 r3 候选的实际文件。固件构建和安装见 [r3 说明](../../config/p23/README.md)。测试用合成数据，线上 r2 保持原样。
 
 ## 2. 建议的启动流程
 
@@ -47,9 +47,22 @@ done
 | copy | 复制完成后模拟中断，保留 p22 选择和原有数据 |
 | select | p23 准备完成且已卸载、p22 尚未替换配置时模拟中断 |
 
-## 5. 转为正式固件前
+## 5. r3 候选镜像验证
 
-还需将只读预检、一次性请求和 ROM preinit 逻辑接入构建，检查真实的板型、偏移、UUID 唯一性、日志状态、已有挂载和可用空间。验证 ext4 特性、写入过程中突然断电、挂载后网络故障、重复刷机和恢复出厂设置。不要在用户正在使用的设备上直接重演初次迁移。
+原型验证后加入只读预检、一次性请求、ROM preinit、C 复制工具和离线包安装。将候选镜像解到独立目录，使用以下命令复核。QEMU 和离线安装测试均在 Linux 下使用普通用户运行。
+
+```sh
+unsquashfs -offset 6291456 -d out/root-r3 out/re-cs-03-nss-r3-extroot-factory.bin
+python3 tests/p23-extroot/test-clone.py
+sh tests/p23-extroot/test-fstab.sh out/root-r3/usr/sbin/houyi-extroot
+python3 tests/p23-extroot/bootvm.py out/root-r3 out/r3-apps.tar
+bash tests/p23-extroot/offline.sh out/root-r3 out/r3-apps.tar
+```
+
+- `bootvm.py` 以临时文件建立两个 GPT 虚拟盘，按后羿的原厂偏移布置 p22、p23，保留其他分区的停用挂载项。通过四次启动验证请求、复制、持久化、移除 p23 后回到 p22。使用镜像中的 ARM64 mount_root 选择和挂载可写层。测试环境替换了设备名、LAN 就绪和重启信号。省略 TAR 参数时改用小型合成包。
+- `offline.sh` 另在隔离的网络和挂载命名空间测试真实缓存、ARM64 APK 与安装脚本。要求主机支持非特权用户命名空间和 OverlayFS，测试中只模拟设备识别，校验拒绝损坏包、p22 跳过、正确安装、二次跳过和无新增自启服务。
+- `isolated.c`、`lab.sh`、`lab-guest.sh` 供已刷 r3 的测试机使用。用独立命名空间内的临时 loop 盘模拟复制失败和迁移。这个测试不调用实体机的 mount_root，也不会中断真实 eMMC 写入。不要在使用中的设备上清空可写层以重演首启。
+- 仍需将物理断电、硬件实际挂载和已有配置的升级测试与虚拟实验分开记录。不能凭这些测试推断写入时任意拔电均可恢复。
 
 实验使用 Linux 6.18.18 虚拟机内核、真实 ext4 和 OverlayFS。ARM64 用户态的 block、uci、cp、getfattr、setfattr 来自 r2，部分测试辅助命令来自 Debian，测试盘为 vda 和 vdb。核心内容是测试占位文件。两处中断是受控停止，并非写入中拔电。
 
