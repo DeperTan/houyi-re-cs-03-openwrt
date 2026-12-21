@@ -8,9 +8,14 @@ OpenWrt NSS firmware and build scripts for the JDCloud Houyi AX3000 (**RE-CS-03*
 
 ## 1. Download
 
-Use `re-cs-03-nss-factory.bin` for installation. The build is **`r1-06b821c3`** with Linux `6.18.66`. Download its `.sha256` file and follow the [verification steps](firmware/README_en.md). The image supports the **stock eMMC partition table only** — devices on the community "big-partition U-Boot" layout must not flash it. [Download r1 and checksums](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3)
+Use these images only on **RE-CS-03 with the stock eMMC layout**. Do not flash devices converted to the community big-partition layout. Download the `.bin` and matching `.sha256`, then [verify the file](firmware/README_en.md). All editions use the same installation steps.
 
-**r1 fixes link loss caused by inherited stock port names.** After flashing, connect the PC to a LAN port, enable DHCP and use the wired gateway address for LuCI. A matching stock configuration keeps `192.168.68.1`. A clean configuration normally uses `192.168.1.1`. Check the [scope and validation results](docs/en/validation.md) before upgrading an existing setup.
+| Edition | Image | When to choose it |
+| --- | --- | --- |
+| [r1 Lite](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3) | `re-cs-03-nss-factory.bin` | Published build for users who prefer to choose their own add-ons |
+| [r0 Archive](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r0-06b821c3) | `re-cs-03-nss-factory.bin` | Same filename as r1. Verify the release tag and checksum |
+
+After installation, connect to LAN, enable DHCP and open the wired gateway in a browser. r1 usually uses `192.168.1.1` on a clean install and `192.168.68.1` with matching stock settings. Existing OpenWrt configurations keep their LAN address.
 
 ## 2. Install without disassembly
 

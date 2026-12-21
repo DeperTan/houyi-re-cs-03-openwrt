@@ -8,9 +8,14 @@
 
 ## 1. 下载固件
 
-安装请选择 `re-cs-03-nss-factory.bin`。版本为 **`r1-06b821c3`**，内核为 Linux `6.18.66`。下载时一并获取 `.sha256` 文件，按[镜像说明](firmware/README.md)校验。镜像**仅适用于原厂 eMMC 分区表**，改过社区「大分区 U-Boot」布局的设备请勿刷。[下载 r1 固件与校验文件](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3)
+仅适用于 **RE-CS-03 原厂 eMMC 分区表**。改过社区「大分区 U-Boot」布局的设备请勿刷入。下载 `.bin` 和同名 `.sha256`，按[镜像说明](firmware/README.md)校验。各版刷入步骤相同。
 
-**r1 修复了沿用原厂网口名称导致的断链。** 刷完把电脑接到 LAN 口，恢复 DHCP，按有线网卡的网关地址打开 LuCI。匹配原厂旧配置时保留 `192.168.68.1`，空白配置通常是 `192.168.1.1`。已有扩容或自定义网络请先看[适用条件和验证记录](firmware/r1-06b821c3/README.md)。
+| 版本 | 固件文件 | 选哪个 |
+| --- | --- | --- |
+| [r1 精简版](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r1-06b821c3) | `re-cs-03-nss-factory.bin` | 已发布，适合自己选装应用 |
+| [r0 历史版](https://github.com/DeperTan/houyi-re-cs-03-openwrt/releases/tag/r0-06b821c3) | `re-cs-03-nss-factory.bin` | 与 r1 同名，按 Release 标签和校验值区分 |
+
+刷完接 LAN 口，电脑恢复 DHCP，按有线网关地址打开 LuCI。r1 新装通常为 `192.168.1.1`，匹配原厂配置时为 `192.168.68.1`，已有 OpenWrt 配置保留原地址。
 
 ## 2. 免拆刷机
 
