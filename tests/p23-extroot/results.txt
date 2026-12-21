@@ -1,0 +1,73 @@
+==== cycle
+BOOT request
+PASS p22 request written for next boot
+R3_VM_STATUS=0
+BOOT switch
+PASS selected p23 and wrote through merged root
+overlay                 996780        72    927896   0% /merged
+R3_VM_STATUS=0
+BOOT persist
+PASS guest powered off and p23 file persisted without migrating again
+overlay                 996780        72    927896   0% /merged
+R3_VM_STATUS=0
+BOOT missing
+PASS block extroot declined, rc=254
+PASS no p23 disk attached, internal p22 remains usable
+overlay                 117203        26    108003   0% /merged
+R3_VM_STATUS=0
+==== normal
+BOOT once
+PASS disabled placeholders from block detect
+PASS rejected custom-internal
+PASS rejected custom-plugin
+PASS rejected enabled
+PASS rejected anonymous
+PASS rejected competing-overlay
+PASS duplicate UUID rejected
+PASS missing READY state rejected
+PASS occupied targets rejected
+PASS symbolic link rejected
+PASS unknown core rejected
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+PASS separate core imported, originals untouched
+overlay                 996780        80    927888   0% /merged
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+PASS persisted after second mount
+PASS block extroot declined, rc=254
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+PASS missing UUID refused and p22 backup mounted
+R3_VM_STATUS=0
+==== stock
+BOOT once
+PASS stock structure recognized, extra fstab and link refused
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+PASS stock files retained outside merged tree
+overlay                 996780       116    927852   0% /merged
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+PASS persisted after second mount
+PASS block extroot declined, rc=254
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+PASS missing UUID refused and p22 backup mounted
+R3_VM_STATUS=0
+==== empty
+BOOT once
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+overlay                 996780        68    927900   0% /merged
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+PASS persisted after second mount
+PASS block extroot declined, rc=254
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+PASS missing UUID refused and p22 backup mounted
+R3_VM_STATUS=0
+==== copy
+BOOT once
+PASS block extroot declined, rc=254
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+PASS interrupted at copy, p22 retained, request consumed
+R3_VM_STATUS=0
+==== select
+BOOT once
+PASS block extroot declined, rc=254
+PASS merged overlay files, permissions, links, whiteout and opaque directory
+PASS interrupted at select, p22 retained, request consumed
+R3_VM_STATUS=0
